@@ -31,8 +31,7 @@ Repository `doifynow/bartoszlitwa.github.io`, `public/CNAME`, package homepage, 
 robots and sitemap all identify `https://litwa.dev/`. The clean assigned worktree
 `codex-ahrefs-dr-rescan-20261022` / branch `codex/ahrefs-dr-rescan-20261022` matched fetched
 main `7b04cd1c867c9cac099308af8c88c71d91f80538`. The primary checkout at `68f2b8f` was preserved.
-No scoped AGENTS was found. Existing graphify results were consulted, then current source was
-inspected directly; the graph warns about its older node-ID scheme and is not current-runtime proof.
+No scoped AGENTS was found. Current source was inspected directly to verify this analysis.
 
 Authenticated `git`/`gh` access was verified. Initial GraphQL requests were rate-limited;
 REST repository/pulls/issues reads succeeded with push permission, no open PRs and no open

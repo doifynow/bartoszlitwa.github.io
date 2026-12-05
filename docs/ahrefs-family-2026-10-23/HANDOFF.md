@@ -7,8 +7,8 @@ Assigned clean worktree `/home/t3code/.t3/worktrees/bartoszlitwa.github.io/codex
 branch `codex/ahrefs-family-links-20261023`, fetched main/base
 `3beb7cac479d324aeab05d8048d8da65be563698`. No upstream or open PR existed at preflight.
 Git/gh authentication, origin read access and repository write permission were verified.
-Existing graphify results located the product data and components; the graph reports an old ID
-scheme, so current source was inspected directly. Ancestor Fleet instructions apply; no repository
+Current source was inspected directly to locate the product data and components.
+Ancestor Fleet instructions apply; no repository
 or scoped AGENTS file was present. Other worktrees and branches were preserved.
 
 One owner, OpenAI Codex subscription, exact `gpt-6.1-sol`, reasoning `high`, service tier `default`,

@@ -6,7 +6,6 @@ build
 test-results
 coverage
 .DS_Store
-graphify-out
 cv
 *.md
 .cursor

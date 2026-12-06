@@ -1,0 +1,37 @@
+name: Dependabot auto-merge
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  auto-merge:
+    if: >-
+      github.actor == 'dependabot[bot]' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !github.event.pull_request.draft
+    runs-on:
+      group: Default
+      labels: [self-hosted, Linux, X64]
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # Use only GitHub metadata. This job never checks out the pull request.
+      - name: Require the protected CI gate and enable auto-merge
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/rules/branches/main" |
+            jq -e 'any(.[]; .type == "required_status_checks" and
+              any(.parameters.required_status_checks[]; .context == "Required CI gate" and .integration_id == 15368))' >/dev/null
+          gh pr merge "$PR_URL" --auto --squash --match-head-commit "$HEAD_SHA"

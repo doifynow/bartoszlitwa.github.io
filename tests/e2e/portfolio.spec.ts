@@ -69,11 +69,11 @@ test.describe('portfolio journeys', () => {
     await ecosystem.scrollIntoViewIfNeeded();
     await expect(
       ecosystem.getByRole('heading', {
-        name: 'An AI-native company, built as a product system',
+        name: 'DoifyNow: one company, nine focused products',
         exact: true
       })
     ).toBeVisible();
-    await expect(page.locator('main')).toContainText(/AI-native company/i);
+    await expect(page.locator('main')).toContainText('not in the app stores yet');
 
     await expect(companyLink).toHaveCount(1);
     await expect(companyLink).toHaveAttribute('aria-current', 'page');
@@ -182,7 +182,7 @@ test.describe('portfolio journeys', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'pl');
     await expect(page.locator('.language-toggle-btn')).toContainText('PL');
     await expect(page.getByRole('link', { name: 'Company', exact: true })).toHaveCount(0);
-    await expect(page).toHaveTitle('Bartosz Litwa — Twórca firmy AI-native');
+    await expect(page).toHaveTitle('Bartosz Litwa | Założyciel i inżynier, twórca DoifyNow');
     await page.locator('#experience').scrollIntoViewIfNeeded();
     await expect(
       page.getByRole('heading', {
@@ -427,14 +427,17 @@ test.describe('portfolio journeys', () => {
 test.describe('responsive review regressions', () => {
   test('shows company context at every size and downloads the CV', async ({ page }) => {
     await openPortfolio(page);
-    await expect(page.locator('.delivery-summary')).toBeVisible();
-    await expect(page.locator('.delivery-outcomes li')).toHaveCount(3);
+    const bench = page.locator('.hero-bench img:visible');
+    await expect(bench).toHaveCount(1);
+    await expect
+      .poll(() => bench.evaluate((image) => (image as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('link', { name: 'Download CV', exact: true }).click();
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toBe('Bartosz_Litwa_CV.pdf');
     expect(await download.failure()).toBeNull();
-    await page.getByRole('link', { name: 'Explore the company', exact: true }).click();
+    await page.getByRole('link', { name: 'See the apps', exact: true }).click();
     await expect(page).toHaveURL(/#ecosystem$/);
     await expect(page.locator('#ecosystem-heading')).toBeInViewport();
   });

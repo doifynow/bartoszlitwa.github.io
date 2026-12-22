@@ -35,10 +35,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
 
     // Update document language
     document.documentElement.lang = language;
-    document.title =
-      language === 'pl'
-        ? 'Bartosz Litwa — Twórca firmy AI-native'
-        : 'Bartosz Litwa — AI-Native Company Builder';
+    document.title = String(getNestedValue(translations[language], 'meta.title'));
   }, [language]);
 
   const t = (key: string): string => {

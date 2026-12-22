@@ -1,7 +1,7 @@
 # Bartosz Litwa Portfolio
 
-Public portfolio at [litwa.dev](https://litwa.dev), presenting Bartosz Litwa's AI-native company,
-the DoifyNow product family, and professional experience. It is implemented as a static React single-page application and supports GitHub Pages or
+Public portfolio at [litwa.dev](https://litwa.dev), presenting Bartosz Litwa, the DoifyNow
+product family, and professional experience. It is implemented as a static React single-page application and supports GitHub Pages or
 a Docker/Nginx deployment behind Traefik.
 
 ## Architecture

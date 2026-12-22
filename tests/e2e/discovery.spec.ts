@@ -28,7 +28,7 @@ for (const javaScriptEnabled of [false, true]) {
         expect(await link.getAttribute('rel')).not.toMatch(/nofollow|sponsored/);
       }
       const observe = page.locator('[data-product-id="observeifynow"]');
-      await expect(observe).toContainText('remote controls and new purchases are unavailable');
+      await expect(observe).toContainText('native app, which is still in testing');
       await expect(observe.getByRole('link')).toHaveText('ObserveifyNow');
       if (javaScriptEnabled) {
         await page.evaluate(() => {

@@ -1,18 +1,28 @@
 {
   "short_name": "Bartosz Litwa",
-  "name": "Bartosz Litwa - AI-Native Company and Product Portfolio",
-  "description": "DoifyNow, RentifyNow, PostifyNow, and a focused AI-native product family",
+  "name": "Bartosz Litwa",
+  "description": "Founder-engineer in Warsaw building DoifyNow and its products",
   "icons": [
     {
       "src": "/favicon.ico",
-      "sizes": "256x256",
+      "sizes": "48x48 256x256",
       "type": "image/x-icon"
+    },
+    {
+      "src": "/brand-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#050507",
-  "background_color": "#050507",
+  "theme_color": "#17141f",
+  "background_color": "#17141f",
   "categories": ["business", "productivity", "portfolio"],
   "lang": "en-US",
   "dir": "ltr",

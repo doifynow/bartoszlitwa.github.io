@@ -433,7 +433,7 @@ a.system-product:hover {
   }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 420px) {
   .company-system-products {
     grid-template-columns: 1fr;
   }

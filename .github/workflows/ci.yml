@@ -24,7 +24,7 @@ jobs:
     if: github.event_name != 'pull_request_target' || github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on:
       group: Default
-      labels: [self-hosted, Linux, X64]
+      labels: [self-hosted, Linux, X64, fleetsetup]
     timeout-minutes: 20
     steps:
       - name: Reject fork code on persistent runners

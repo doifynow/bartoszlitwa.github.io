@@ -11,7 +11,7 @@ const expectedProductStages = {
   goalifynow: 'building',
   deployifynow: 'building',
   postifynow: 'active-build',
-  observeifynow: 'active-build',
+  observeifynow: 'building',
   leadifynow: 'discovery',
   insightifynow: 'discovery',
   supportifynow: 'discovery'
@@ -19,7 +19,7 @@ const expectedProductStages = {
 
 const expectedProductUrls = {
   doifynow: 'https://doifynow.com/',
-  rentifynow: 'https://rentifynow.com/pl/',
+  rentifynow: 'https://rentifynow.com/en/',
   houseifynow: 'https://houseifynow.com/',
   goalifynow: 'https://goalifynow.com/',
   deployifynow: 'https://deployifynow.com/',
@@ -70,14 +70,18 @@ describe('portfolio data', () => {
   });
 
   it('describes hosted builds without implying launch or production readiness', () => {
+    expect(translations.en.ecosystem.productsDescription).toContain('not in the app stores yet');
+    expect(products.find((product) => product.id === 'observeifynow')?.availability?.en).toContain(
+      'still in testing'
+    );
     expect(products.find((product) => product.id === 'postifynow')?.availability?.en).toContain(
-      'live provider publishing remains unverified'
+      'deliveries are simulated'
     );
     expect(products.find((product) => product.id === 'insightifynow')?.availability?.en).toContain(
-      'operator-controlled'
+      'sample data'
     );
     expect(products.find((product) => product.id === 'supportifynow')?.availability?.en).toContain(
-      'customer-facing support channels remain unverified'
+      'does not contact customers'
     );
   });
 

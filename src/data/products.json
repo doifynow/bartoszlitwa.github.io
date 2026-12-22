@@ -5,139 +5,143 @@
     "icon": "/product-icons/doifynow.png",
     "stage": "building",
     "role": {
-      "en": "Parent company and shared platform for the Now product family.",
-      "pl": "Firma macierzysta i wspólna platforma rodziny produktów Now."
+      "en": "The parent company behind the Now products.",
+      "pl": "Firma macierzysta produktów Now."
     },
     "description": {
-      "en": "An AI-native company building focused products on one shared company foundation while keeping each product's purpose explicit.",
-      "pl": "Firma AI-native budująca wyspecjalizowane produkty na wspólnym fundamencie, z jasno określonym celem każdego produktu."
+      "en": "DoifyNow builds software for daily life and work. The products share engineering practices and infrastructure, while customer workspaces stay separate.",
+      "pl": "DoifyNow tworzy oprogramowanie do codziennego życia i pracy. Produkty mają wspólne praktyki inżynierskie i infrastrukturę, a przestrzenie klientów pozostają oddzielne."
     },
     "tags": {
-      "en": ["AI-native company", "Product ecosystem", "Shared platform"],
-      "pl": ["Firma AI-native", "Ekosystem produktów", "Wspólna platforma"]
+      "en": ["AI-native company", "Nine products", "Shared engineering"],
+      "pl": ["Firma AI-native", "Dziewięć produktów", "Wspólna inżynieria"]
     },
     "url": "https://doifynow.com/"
   },
   {
     "id": "rentifynow",
     "name": "RentifyNow",
-    "icon": "/product-icons/rentifynow.png",
+    "icon": "/product-icons/rentifynow-2026-12.png",
     "stage": "active-build",
     "role": {
-      "en": "Rental and property-management workflows.",
-      "pl": "Procesy najmu i zarządzania nieruchomościami."
+      "en": "Rental management for landlords and tenants.",
+      "pl": "Zarządzanie najmem dla właścicieli i najemców."
     },
     "description": {
-      "en": "A focused product for organizing rental administration and recurring property-management work.",
-      "pl": "Wyspecjalizowany produkt porządkujący administrację najmem i powtarzalne zadania związane z zarządzaniem nieruchomościami."
+      "en": "Rent, repairs, tasks and documents in one place. Tenants report a problem from their own account and see its status without having to call.",
+      "pl": "Czynsz, naprawy, zadania i dokumenty w jednym miejscu. Najemca zgłasza usterkę ze swojego konta i widzi jej status bez dzwonienia."
     },
     "tags": {
-      "en": ["Rentals", "Property operations", "Workflow management"],
-      "pl": ["Najem", "Operacje nieruchomości", "Zarządzanie procesami"]
+      "en": ["Rent", "Repairs", "Documents"],
+      "pl": ["Czynsz", "Naprawy", "Dokumenty"]
     },
-    "url": "https://rentifynow.com/pl/"
+    "url": "https://rentifynow.com/en/"
   },
   {
     "id": "houseifynow",
     "name": "HouseifyNow",
-    "icon": "/product-icons/houseifynow.png",
+    "icon": "/product-icons/houseifynow-2026-12.png",
     "stage": "building",
     "role": {
-      "en": "Homeowner operations, maintenance, and financial oversight.",
-      "pl": "Obsługa domu, utrzymanie i nadzór finansowy dla właścicieli."
+      "en": "Shared chores, cleaning and shopping for a household.",
+      "pl": "Wspólne obowiązki, sprzątanie i zakupy dla domowników."
     },
     "description": {
-      "en": "A focused workspace for maintenance, property tasks, and financial oversight across day-to-day home ownership.",
-      "pl": "Wyspecjalizowana przestrzeń do utrzymania domu, zadań dotyczących nieruchomości i nadzoru finansowego w codziennym zarządzaniu własnym domem."
+      "en": "Everyone sees whose turn it is, checks it off, and adds to one shopping list. Nobody has to keep reminding anyone.",
+      "pl": "Każdy widzi, czyja kolej, odhacza zadanie i dopisuje do jednej listy zakupów. Nikt nie musi nikomu przypominać."
     },
     "tags": {
-      "en": ["Home operations", "Maintenance", "Financial oversight"],
-      "pl": ["Obsługa domu", "Utrzymanie", "Nadzór finansowy"]
+      "en": ["Chores", "Cleaning", "Shopping lists"],
+      "pl": ["Obowiązki", "Sprzątanie", "Listy zakupów"]
     },
     "url": "https://houseifynow.com/"
   },
   {
     "id": "goalifynow",
     "name": "GoalifyNow",
-    "icon": "/product-icons/goalifynow.png",
+    "icon": "/product-icons/goalifynow-2026-12.png",
     "stage": "building",
     "role": {
-      "en": "Goals, habits, fitness, and personal progress.",
-      "pl": "Cele, nawyki, aktywność i osobisty rozwój."
+      "en": "Goals, habits, workouts and meals in one record.",
+      "pl": "Cele, nawyki, treningi i posiłki w jednym miejscu."
     },
     "description": {
-      "en": "A personal-progress product connecting goals and habits with fitness context and visible progress.",
-      "pl": "Produkt wspierający rozwój osobisty, który łączy cele i nawyki z kontekstem aktywności oraz widocznymi postępami."
+      "en": "Set a target with a date, check in on the habits that move it, and see what to do next on one dashboard.",
+      "pl": "Ustal cel z datą, odhaczaj nawyki, które do niego prowadzą, i sprawdzaj na jednym ekranie, co zrobić dalej."
     },
     "tags": {
-      "en": ["Goals", "Habits", "Personal progress"],
-      "pl": ["Cele", "Nawyki", "Osobisty rozwój"]
+      "en": ["Goals", "Habits", "Workouts"],
+      "pl": ["Cele", "Nawyki", "Treningi"]
     },
     "url": "https://goalifynow.com/"
   },
   {
     "id": "deployifynow",
     "name": "DeployifyNow",
-    "icon": "/product-icons/deployifynow.svg",
+    "icon": "/product-icons/deployifynow-2026-12.svg",
     "stage": "building",
     "role": {
-      "en": "Deployment and infrastructure automation.",
-      "pl": "Automatyzacja wdrożeń i infrastruktury."
+      "en": "From a GitHub push to a running app.",
+      "pl": "Od pusha na GitHubie do działającej aplikacji."
     },
     "description": {
-      "en": "A focused product for repeatable deployment and infrastructure workflows across the product portfolio.",
-      "pl": "Wyspecjalizowany produkt do powtarzalnych procesów wdrożeniowych i infrastrukturalnych w całym portfolio produktów."
+      "en": "Each push to your branch is built, deployed and served over HTTPS. Domains, databases, environment variables and deployment history stay with the project.",
+      "pl": "Każdy push na wybraną gałąź jest budowany, wdrażany i udostępniany przez HTTPS. Domeny, bazy danych, zmienne środowiskowe i historia wdrożeń są przy projekcie."
     },
     "tags": {
-      "en": ["Deployments", "Infrastructure", "Automation"],
-      "pl": ["Wdrożenia", "Infrastruktura", "Automatyzacja"]
+      "en": ["Deployments", "Domains", "Databases"],
+      "pl": ["Wdrożenia", "Domeny", "Bazy danych"]
     },
-    "url": "https://deployifynow.com/"
+    "url": "https://deployifynow.com/",
+    "availability": {
+      "en": "In a pilot: support confirms your organization before the first GitHub connection.",
+      "pl": "W pilotażu: przed pierwszym połączeniem z GitHubem wsparcie potwierdza Twoją organizację."
+    }
   },
   {
     "id": "postifynow",
     "name": "PostifyNow",
-    "icon": "/product-icons/postifynow.png",
+    "icon": "/product-icons/postifynow-2026-12.png",
     "stage": "active-build",
     "role": {
-      "en": "Governed multi-channel content planning, approval, and delivery.",
-      "pl": "Kontrolowane planowanie, akceptacja i dostarczanie treści w wielu kanałach."
+      "en": "Social posts that need a yes before they go out.",
+      "pl": "Posty, które przed publikacją wymagają zgody."
     },
     "description": {
-      "en": "A governed publishing workspace for planning once, reviewing channel-specific content, and tracking each destination independently.",
-      "pl": "Kontrolowana przestrzeń publikacyjna do wspólnego planowania, przeglądu treści dla poszczególnych kanałów i niezależnego śledzenia każdego miejsca docelowego."
+      "en": "Write one post, adapt it for each channel and get that exact version approved. Every channel then shows what happened to it.",
+      "pl": "Napisz jeden post, dopasuj go do każdego kanału i uzyskaj zgodę na dokładnie tę wersję. Potem przy każdym kanale widać, co się z nią stało."
     },
     "tags": {
-      "en": ["Content operations", "Approvals", "Audit trails"],
-      "pl": ["Operacje treści", "Akceptacje", "Ścieżka audytu"]
+      "en": ["Content calendar", "Approvals", "Delivery history"],
+      "pl": ["Kalendarz treści", "Akceptacje", "Historia wysyłki"]
     },
     "url": "https://postifynow.app/",
     "availability": {
-      "en": "Hosted active build; live provider publishing remains unverified.",
-      "pl": "Hostowana aktywnie rozwijana wersja; działająca publikacja przez dostawców nie została zweryfikowana."
+      "en": "Live social publishing is not available yet, so deliveries are simulated.",
+      "pl": "Publikowanie w mediach społecznościowych nie jest jeszcze dostępne, dlatego wysyłka jest symulowana."
     }
   },
   {
     "id": "observeifynow",
     "name": "ObserveifyNow",
     "icon": "/product-icons/observeifynow.svg",
-    "stage": "active-build",
+    "stage": "building",
     "role": {
-      "en": "Account-free local infrastructure observation.",
-      "pl": "Lokalna obserwacja infrastruktury bez konta."
+      "en": "Proxmox, Beszel and Uptime Kuma on one screen.",
+      "pl": "Proxmox, Beszel i Uptime Kuma na jednym ekranie."
     },
     "description": {
-      "en": "Read the health of services you already run from one workspace. Local reading needs no account; remote features are optional.",
-      "pl": "Odczytuj stan usług, które już uruchamiasz, w jednej przestrzeni. Lokalny odczyt nie wymaga konta; funkcje zdalne są opcjonalne."
+      "en": "It reads the services you already run, straight from your device, and lines them up machine by machine. No account and no relay.",
+      "pl": "Odczytuje usługi, które już uruchamiasz, prosto z Twojego urządzenia i zestawia je maszyna po maszynie. Bez konta i bez serwera pośredniczącego."
     },
     "tags": {
-      "en": ["Infrastructure", "Local observation", "Account-free reading"],
-      "pl": ["Infrastruktura", "Lokalna obserwacja", "Odczyt bez konta"]
+      "en": ["Home lab", "Backups", "Uptime"],
+      "pl": ["Domowy serwer", "Kopie zapasowe", "Dostępność"]
     },
     "url": "https://observeifynow.com/",
     "availability": {
-      "en": "Public workspace for local reading; remote controls and new purchases are unavailable.",
-      "pl": "Publiczna przestrzeń do lokalnego odczytu; zdalne sterowanie i nowe zakupy są niedostępne."
+      "en": "The browser reads published Uptime Kuma pages today. Proxmox and Beszel need the native app, which is still in testing.",
+      "pl": "Przeglądarka odczytuje dziś opublikowane strony Uptime Kuma. Proxmox i Beszel wymagają aplikacji natywnej, która jest jeszcze testowana."
     }
   },
   {
@@ -146,16 +150,16 @@
     "icon": "/product-icons/leadifynow.svg",
     "stage": "discovery",
     "role": {
-      "en": "Inbound capture, consent and attribution, qualification, booking, and audited handoffs.",
-      "pl": "Pozyskiwanie zapytań, zgody i atrybucja, kwalifikacja, rezerwacje oraz audytowane przekazania."
+      "en": "Property inquiries with a clear next step.",
+      "pl": "Zapytania o nieruchomości z jasnym następnym krokiem."
     },
     "description": {
-      "en": "Designed first for property operators, it keeps source, consent, qualification, booking, and human-approved handoffs connected and auditable.",
-      "pl": "Projektowany najpierw dla operatorów nieruchomości, łączy źródło, zgody, kwalifikację, rezerwacje i zatwierdzane przez człowieka przekazania w jeden audytowalny proces."
+      "en": "It records where an inquiry came from and what the person agreed to, helps qualify it, and waits for a human to approve the handoff.",
+      "pl": "Zapisuje, skąd przyszło zapytanie i na co dana osoba wyraziła zgodę, pomaga je ocenić i czeka, aż człowiek zatwierdzi przekazanie."
     },
     "tags": {
-      "en": ["Inbound operations", "Consent and attribution", "Audited handoffs"],
-      "pl": ["Obsługa zapytań", "Zgody i atrybucja", "Audytowane przekazania"]
+      "en": ["Inquiries", "Consent", "Handoffs"],
+      "pl": ["Zapytania", "Zgody", "Przekazania"]
     },
     "url": "https://leadify.doifynow.com/"
   },
@@ -165,21 +169,21 @@
     "icon": "/product-icons/insightifynow.png",
     "stage": "discovery",
     "role": {
-      "en": "Internal-first governed metrics, attribution, lineage, and decision support.",
-      "pl": "Wewnętrzne, kontrolowane metryki, atrybucja, pochodzenie danych i wsparcie decyzji."
+      "en": "Product metrics you can trace to their source.",
+      "pl": "Metryki produktowe, które można prześledzić do źródła."
     },
     "description": {
-      "en": "Designed to turn explicitly shared product evidence into versioned metrics, visible lineage, caveats, and evidence-linked reports.",
-      "pl": "Projektowany tak, aby przekształcać jawnie udostępnione dowody produktowe w wersjonowane metryki, widoczne pochodzenie danych, zastrzeżenia i raporty powiązane z dowodami."
+      "en": "Each number links to its definition, the freshness of its data and the evidence behind it.",
+      "pl": "Każda liczba prowadzi do swojej definicji, aktualności danych i dowodów, na których się opiera."
     },
     "tags": {
-      "en": ["Governed metrics", "Lineage", "Decision support"],
-      "pl": ["Kontrolowane metryki", "Pochodzenie danych", "Wsparcie decyzji"]
+      "en": ["Metrics", "Lineage", "Evidence"],
+      "pl": ["Metryki", "Pochodzenie danych", "Dowody"]
     },
     "url": "https://insight.doifynow.com/",
     "availability": {
-      "en": "Hosted internal-first build; access remains operator-controlled.",
-      "pl": "Hostowana wersja najpierw wewnętrzna; dostęp pozostaje kontrolowany przez operatora."
+      "en": "Built for internal use first. The public demo runs on sample data.",
+      "pl": "Najpierw do użytku wewnętrznego. Publiczne demo działa na przykładowych danych."
     }
   },
   {
@@ -188,21 +192,21 @@
     "icon": "/product-icons/supportifynow.png",
     "stage": "discovery",
     "role": {
-      "en": "Product-aware customer operations with human-controlled actions.",
-      "pl": "Operacje obsługi klienta świadome produktu, z działaniami kontrolowanymi przez człowieka."
+      "en": "Support answers with evidence, approved by a person.",
+      "pl": "Odpowiedzi wsparcia oparte na dowodach i zatwierdzane przez człowieka."
     },
     "description": {
-      "en": "Designed around isolated workspaces, evidence-linked drafts, human approval, immutable delivery attempts, and audited handoffs.",
-      "pl": "Projektowany wokół odizolowanych przestrzeni roboczych, szkiców powiązanych z dowodami, akceptacji przez człowieka, niezmiennych prób dostarczenia i audytowanych przekazań."
+      "en": "Drafts link to the knowledge they came from. A person approves the exact reply, and an unclear delivery is checked instead of sent twice.",
+      "pl": "Szkice odsyłają do wiedzy, z której powstały. Człowiek zatwierdza konkretną odpowiedź, a niejasna wysyłka jest sprawdzana, a nie ponawiana."
     },
     "tags": {
-      "en": ["Customer operations", "Human control", "Auditability"],
-      "pl": ["Obsługa klienta", "Kontrola człowieka", "Audytowalność"]
+      "en": ["Customer support", "Approvals", "Evidence"],
+      "pl": ["Obsługa klienta", "Akceptacje", "Dowody"]
     },
     "url": "https://support.doifynow.com/",
     "availability": {
-      "en": "Hosted operator build; customer-facing support channels remain unverified.",
-      "pl": "Hostowana wersja dla operatora; kanały obsługi klienta nie zostały zweryfikowane."
+      "en": "The public demo uses sample data and does not contact customers.",
+      "pl": "Publiczne demo używa przykładowych danych i nie kontaktuje się z klientami."
     }
   }
 ]

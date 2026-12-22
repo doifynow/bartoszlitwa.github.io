@@ -19,7 +19,7 @@ const expectedProductStages = {
 
 const expectedProductUrls = {
   doifynow: 'https://doifynow.com/',
-  rentifynow: 'https://rentifynow.com/pl/',
+  rentifynow: 'https://rentifynow.com/en/',
   houseifynow: 'https://houseifynow.com/',
   goalifynow: 'https://goalifynow.com/',
   deployifynow: 'https://deployifynow.com/',

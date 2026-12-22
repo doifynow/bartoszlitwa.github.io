@@ -427,11 +427,18 @@ test.describe('portfolio journeys', () => {
 test.describe('responsive review regressions', () => {
   test('shows company context at every size and downloads the CV', async ({ page }) => {
     await openPortfolio(page);
-    const bench = page.locator('.hero-bench img:visible');
-    await expect(bench).toHaveCount(1);
-    await expect
-      .poll(() => bench.evaluate((image) => (image as HTMLImageElement).naturalWidth))
-      .toBeGreaterThan(0);
+    const shelves = page.locator('.hero-shelf-image img:visible');
+    await expect(shelves).toHaveCount(2);
+    for (const shelf of await shelves.all()) {
+      await shelf.scrollIntoViewIfNeeded();
+      await expect
+        .poll(() => shelf.evaluate((image) => (image as HTMLImageElement).naturalWidth))
+        .toBeGreaterThan(0);
+    }
+    const labels = page.locator('.hero-labels a');
+    await expect(labels).toHaveCount(6);
+    await expect(labels.first()).toContainText('RentifyNow');
+    await expect(labels.first()).toHaveAttribute('href', 'https://rentifynow.com/en/');
     const downloadPromise = page.waitForEvent('download');
     await page.getByRole('link', { name: 'Download CV', exact: true }).click();
     const download = await downloadPromise;

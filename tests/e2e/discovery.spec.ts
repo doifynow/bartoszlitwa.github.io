@@ -41,7 +41,7 @@ for (const javaScriptEnabled of [false, true]) {
         );
         await expect(page.locator('[data-product-id="rentifynow"] a')).toHaveAttribute(
           'href',
-          'https://rentifynow.com/pl/'
+          'https://rentifynow.com/en/'
         );
       }
     } finally {

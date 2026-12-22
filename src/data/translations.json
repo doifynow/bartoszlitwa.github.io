@@ -31,8 +31,8 @@
       "greeting": "Hi, I’m",
       "role": "I build apps for everyday jobs.",
       "description": "Renting out a flat. Sharing the chores. Keeping a habit. Getting a post approved. Shipping code. Knowing the servers are up. Each job gets its own app, and they all come from my company, DoifyNow.",
-      "benchAlt": "A plywood workbench with six objects between two violet wooden braces: an apartment house, a paper plane, a doll's house, a flame, a rocket and a lighthouse.",
-      "benchCaption": "On the bench, left to right: RentifyNow, PostifyNow, HouseifyNow, GoalifyNow, DeployifyNow and ObserveifyNow.",
+      "benchLeftAlt": "On a plywood workbench: a brick apartment house for RentifyNow, a paper plane for PostifyNow and a doll's house for HouseifyNow.",
+      "benchRightAlt": "Next to them: a flame for GoalifyNow, a rocket for DeployifyNow and a lighthouse for ObserveifyNow.",
       "cta": {
         "viewCompany": "See the apps",
         "downloadCv": "Download CV"
@@ -162,8 +162,8 @@
       "greeting": "Cześć, jestem",
       "role": "Tworzę aplikacje do codziennych spraw.",
       "description": "Wynajem mieszkania. Podział domowych obowiązków. Utrzymanie nawyku. Akceptacja posta. Wdrożenie kodu. Pewność, że serwery działają. Każda z tych spraw ma swoją aplikację, a wszystkie powstają w mojej firmie DoifyNow.",
-      "benchAlt": "Stół warsztatowy ze sklejki, a na nim sześć przedmiotów między dwiema fioletowymi drewnianymi klamrami: kamienica, papierowy samolot, domek dla lalek, płomień, rakieta i latarnia morska.",
-      "benchCaption": "Na stole od lewej: RentifyNow, PostifyNow, HouseifyNow, GoalifyNow, DeployifyNow i ObserveifyNow.",
+      "benchLeftAlt": "Na stole warsztatowym ze sklejki: ceglana kamienica dla RentifyNow, papierowy samolot dla PostifyNow i domek dla lalek dla HouseifyNow.",
+      "benchRightAlt": "Obok nich: płomień dla GoalifyNow, rakieta dla DeployifyNow i latarnia morska dla ObserveifyNow.",
       "cta": {
         "viewCompany": "Zobacz aplikacje",
         "downloadCv": "Pobierz CV"

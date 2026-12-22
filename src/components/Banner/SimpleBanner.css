@@ -50,25 +50,94 @@
 }
 
 .hero-bench {
-  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 
-.hero-bench img {
+.hero-shelf-image {
+  overflow: hidden;
+}
+
+.hero-shelf-left .hero-shelf-image {
+  border-radius: 16px 0 0 16px;
+}
+
+.hero-shelf-right .hero-shelf-image {
+  border-radius: 0 16px 16px 0;
+}
+
+.hero-shelf-image img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 16px;
 }
 
-.hero-bench figcaption {
-  margin-top: 0.85rem;
+/* The brace takes 18.37% of each half; the three objects share the rest equally. */
+.hero-labels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-shelf-left .hero-labels {
+  padding-left: 18.37%;
+}
+
+.hero-shelf-right .hero-labels {
+  padding-right: 18.37%;
+}
+
+.hero-labels a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0.15rem 0.5rem;
+  color: var(--text-primary);
+  text-align: center;
+  text-decoration: none;
+}
+
+.hero-labels img {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.55rem;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--border-color);
+}
+
+.hero-label-name {
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hero-label-address {
   color: var(--text-muted);
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
-[data-theme='light'] .hero-bench .hero-bench-night,
-html:not([data-theme='light']) .hero-bench .hero-bench-day {
+.hero-labels a:hover .hero-label-name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+[data-theme='light'] .hero-bench-night,
+html:not([data-theme='light']) .hero-bench-day {
   display: none;
+}
+
+@media (max-width: 991px) {
+  .hero-label-name {
+    font-size: 0.8125rem;
+  }
+
+  .hero-label-address {
+    display: none;
+  }
 }
 
 @media (max-width: 900px) {
@@ -79,17 +148,38 @@ html:not([data-theme='light']) .hero-bench .hero-bench-day {
 }
 
 @media (max-width: 767px) {
-  /* Let the bench run to both screen edges so the objects stay recognisable. */
+  /* Two shelves, edge to edge. The braces are cropped so the objects and names can be larger. */
   .hero-bench {
+    grid-template-columns: 1fr;
+    gap: 1rem;
     margin-inline: -1.25rem;
   }
 
-  .hero-bench img {
+  .hero-shelf .hero-shelf-image {
     border-radius: 0;
   }
 
-  .hero-bench figcaption {
-    padding-inline: 1.25rem;
+  .hero-shelf-image img {
+    aspect-ratio: 1.68;
+    object-fit: cover;
+    object-position: right;
+  }
+
+  .hero-shelf-right .hero-shelf-image img {
+    object-position: left;
+  }
+
+  .hero-shelf .hero-labels {
+    padding-inline: 0;
+  }
+
+  .hero-label-name {
+    font-size: 0.9375rem;
+  }
+
+  .hero-label-address {
+    display: inline;
+    font-size: 0.75rem;
   }
 }
 
@@ -97,5 +187,15 @@ html:not([data-theme='light']) .hero-bench .hero-bench-day {
   .hero-actions .btn-modern {
     width: 100%;
     justify-content: center;
+  }
+}
+
+@media (max-width: 374px) {
+  .hero-label-name {
+    font-size: 0.8125rem;
+  }
+
+  .hero-label-address {
+    display: none;
   }
 }

@@ -15,7 +15,10 @@ surfaces, ordinary typography, no glow, floating cards or entrance animations.
 - Brand: `#6d28d9` violet for actions and the mark; pencil yellow `#ffc53d` as a small accent on ink only.
 - Type: Gabarito for headings, Hanken Grotesk for text. Both are OFL-licensed, self-hosted and subset
   to Latin and Polish. The licences are in `src/assets/font`.
-- Mark: `public/brand-mark.svg`, a B between the braces. It works on both themes without a filter.
+- Mark: `public/brand-mark.svg`, a solid B with a curly brace cut through it. It works on both
+  themes without a filter.
+- Products: an object never stands alone. Wherever one appears, the product's official logo, name and
+  link sit directly beside or under it.
 - Images: `src/assets/bench` holds a day and a night render of the same scene. The active theme picks one.
 - Layout: a shared 1180px container, left-aligned copy, readable line lengths, and content-based spacing.
 

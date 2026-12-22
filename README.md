@@ -27,7 +27,8 @@ system, or native mobile app here. Technology names in portfolio content describ
 the sections normally loaded on scroll. Readers and crawlers receive the actual headings, content,
 links, and corresponding styles without running JavaScript. The browser mounts the interactive app
 over this snapshot and restores the existing language/theme preferences; no server runtime is needed.
-The root remains the only page URL, with hash navigation and a client-side Polish language choice.
+The root remains the only page URL, with hash navigation. It opens in English for
+everyone, and Polish is a client-side choice that is remembered.
 
 Main runtime components:
 

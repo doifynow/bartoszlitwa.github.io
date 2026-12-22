@@ -122,6 +122,24 @@ test('serves the complete portfolio and working discovery links without JavaScri
   }
 });
 
+test('opens in English for a Polish browser and keeps a saved Polish choice', async ({
+  browser,
+  baseURL
+}) => {
+  const context = await browser.newContext({ baseURL, locale: 'pl-PL' });
+  try {
+    const page = await context.newPage();
+    await page.goto('/');
+    await expect(page.locator('html[data-theme]')).toHaveAttribute('lang', 'en');
+    await expect(page).toHaveTitle('Bartosz Litwa | Founder-engineer building DoifyNow');
+    await page.evaluate(() => localStorage.setItem('preferred-language', 'pl'));
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pl');
+  } finally {
+    await context.close();
+  }
+});
+
 test('serves manifest icons with matching MIME types and ICO dimensions', async ({ request }) => {
   const response = await request.get('/manifest.json');
   expect(response.status()).toBe(200);

@@ -21,7 +21,7 @@
   {
     "id": "rentifynow",
     "name": "RentifyNow",
-    "icon": "/product-icons/rentifynow.png",
+    "icon": "/product-icons/rentifynow-2026-12.png",
     "stage": "active-build",
     "role": {
       "en": "Rental management for landlords and tenants.",
@@ -40,7 +40,7 @@
   {
     "id": "houseifynow",
     "name": "HouseifyNow",
-    "icon": "/product-icons/houseifynow.png",
+    "icon": "/product-icons/houseifynow-2026-12.png",
     "stage": "building",
     "role": {
       "en": "Shared chores, cleaning and shopping for a household.",
@@ -59,7 +59,7 @@
   {
     "id": "goalifynow",
     "name": "GoalifyNow",
-    "icon": "/product-icons/goalifynow.png",
+    "icon": "/product-icons/goalifynow-2026-12.png",
     "stage": "building",
     "role": {
       "en": "Goals, habits, workouts and meals in one record.",
@@ -78,7 +78,7 @@
   {
     "id": "deployifynow",
     "name": "DeployifyNow",
-    "icon": "/product-icons/deployifynow.svg",
+    "icon": "/product-icons/deployifynow-2026-12.svg",
     "stage": "building",
     "role": {
       "en": "From a GitHub push to a running app.",
@@ -101,7 +101,7 @@
   {
     "id": "postifynow",
     "name": "PostifyNow",
-    "icon": "/product-icons/postifynow.png",
+    "icon": "/product-icons/postifynow-2026-12.png",
     "stage": "active-build",
     "role": {
       "en": "Social posts that need a yes before they go out.",

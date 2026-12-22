@@ -28,7 +28,7 @@ for (const javaScriptEnabled of [false, true]) {
         expect(await link.getAttribute('rel')).not.toMatch(/nofollow|sponsored/);
       }
       const observe = page.locator('[data-product-id="observeifynow"]');
-      await expect(observe).toContainText('remote controls and new purchases are unavailable');
+      await expect(observe).toContainText('native app, which is still in testing');
       await expect(observe.getByRole('link')).toHaveText('ObserveifyNow');
       if (javaScriptEnabled) {
         await page.evaluate(() => {
@@ -41,7 +41,7 @@ for (const javaScriptEnabled of [false, true]) {
         );
         await expect(page.locator('[data-product-id="rentifynow"] a')).toHaveAttribute(
           'href',
-          'https://rentifynow.com/pl/'
+          'https://rentifynow.com/en/'
         );
       }
     } finally {
@@ -117,6 +117,24 @@ test('serves the complete portfolio and working discovery links without JavaScri
       expect(asset.status(), url).toBe(200);
       expect(asset.headers()['content-type'], url).not.toContain('text/html');
     }
+  } finally {
+    await context.close();
+  }
+});
+
+test('opens in English for a Polish browser and keeps a saved Polish choice', async ({
+  browser,
+  baseURL
+}) => {
+  const context = await browser.newContext({ baseURL, locale: 'pl-PL' });
+  try {
+    const page = await context.newPage();
+    await page.goto('/');
+    await expect(page.locator('html[data-theme]')).toHaveAttribute('lang', 'en');
+    await expect(page).toHaveTitle('Bartosz Litwa | Founder-engineer building DoifyNow');
+    await page.evaluate(() => localStorage.setItem('preferred-language', 'pl'));
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'pl');
   } finally {
     await context.close();
   }

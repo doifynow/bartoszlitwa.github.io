@@ -4,7 +4,6 @@ import { Github, Linkedin } from 'react-bootstrap-icons';
 import { useLanguage } from '../../hooks/useLanguage';
 import NavBarControls from './NavBarControls';
 import './NavBar.css';
-import logo from '../../assets/img/logo.webp';
 
 const NavBar = () => {
   const { t } = useLanguage();
@@ -165,7 +164,7 @@ const NavBar = () => {
             onClick={() => onUpdateActiveLink('#home')}
           >
             <img
-              src={logo}
+              src="/brand-mark.svg"
               alt={t('navigation.aria.logoAlt')}
               loading="eager"
               width="44"

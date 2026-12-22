@@ -27,57 +27,31 @@
       }
     },
     "hero": {
-      "name": "Bartosz Litwa",
       "badge": "Founder-engineer · Warsaw, Poland",
-      "greeting": "Hi, I'm",
-      "currentRoleAria": "Current role",
-      "role": "Building an AI-native company",
-      "description": "I am building DoifyNow: a connected family of focused products. RentifyNow and PostifyNow lead the portfolio, with products spanning home operations, personal progress, delivery, growth, insight, and support.",
-      "proofTitle": "Company focus",
-      "proofHeading": "Focused products, shared direction",
-      "proofFlowAria": "DoifyNow product cycle from idea through building to operation",
-      "proofFlow": {
-        "product": "Idea",
-        "architecture": "Build",
-        "production": "Operate"
-      },
-      "outcomes": [
-        "RentifyNow for rental operations",
-        "PostifyNow for content operations",
-        "One connected product family"
-      ],
-      "scrollCue": "Explore the company",
-      "specializedIn": "Company foundation:",
-      "tech": {
-        "dotnet": ".NET 10 / C#",
-        "angular": "Angular",
-        "azureDevops": "Azure DevOps"
-      },
+      "greeting": "Hi, I’m",
+      "role": "I build apps for everyday jobs.",
+      "description": "Renting out a flat. Sharing the chores. Keeping a habit. Getting a post approved. Shipping code. Knowing the servers are up. Each job gets its own app, and they all come from my company, DoifyNow.",
+      "benchLeftAlt": "On a plywood workbench: a brick apartment house for RentifyNow, a paper plane for PostifyNow and a doll's house for HouseifyNow.",
+      "benchRightAlt": "Next to them: a flame for GoalifyNow, a rocket for DeployifyNow and a lighthouse for ObserveifyNow.",
       "cta": {
-        "viewCompany": "Explore the company",
-        "viewWork": "View products",
+        "viewCompany": "See the apps",
         "downloadCv": "Download CV"
       }
     },
     "ecosystem": {
-      "kicker": "DoifyNow · AI-native company",
-      "title": "An AI-native company, built as a product system",
-      "description": "DoifyNow gives a focused family of products one shared direction. Each product solves a clear problem and keeps its own identity.",
-      "companyLabel": "Parent company and shared platform",
+      "kicker": "My company",
+      "title": "DoifyNow: one company, nine focused products",
+      "description": "Each product does one job and keeps its own name, look and customer data.",
+      "companyLabel": "The company",
       "productsLabel": "The Now product family",
-      "productsDescription": "RentifyNow and PostifyNow lead the portfolio. The other products extend the same company system into adjacent workflows.",
-      "verifiedLink": "Visit product",
+      "productsDescription": "RentifyNow and PostifyNow come first. The label on each product shows how far along it is. The mobile apps are in beta and not in the app stores yet.",
       "visitCompany": "Visit DoifyNow",
       "visitProduct": "Visit product",
       "developmentNote": "No public product link yet",
       "stages": {
         "building": "Building",
         "active-build": "Active build",
-        "discovery": "Discovery + active construction"
-      },
-      "system": {
-        "core": "Company layer",
-        "caption": "One company context, focused product boundaries"
+        "discovery": "Discovery and development"
       },
       "aria": {
         "companyThemes": "DoifyNow company themes",
@@ -130,66 +104,10 @@
         "viewCredential": "View credential for"
       }
     },
-    "contact": {
-      "title": "Contact",
-      "subtitle": "Let's Build Something Great",
-      "description": "Whether you need a full SaaS product, enterprise application, or technical guidance — I bring 4+ years of experience shipping production-ready software.",
-      "form": {
-        "firstName": "First Name",
-        "lastName": "Last Name",
-        "email": "Email",
-        "phone": "Phone",
-        "subject": "Subject",
-        "message": "Message",
-        "send": "Send Message",
-        "sending": "Sending...",
-        "success": "Message sent! I'll respond within 24 hours.",
-        "error": "Failed to send message. Please try again.",
-        "configError": "Email service is temporarily unavailable. Please contact me via LinkedIn or email."
-      },
-      "info": {
-        "availability": "Engagement Models",
-        "openToWork": "Open to Work",
-        "servicesTitle": "What I Can Help You With",
-        "methods": {
-          "email": "Email",
-          "linkedin": "LinkedIn",
-          "github": "GitHub",
-          "rentify": "RentifyNow"
-        },
-        "services": {
-          "fullstack": {
-            "name": "Full-Stack Development",
-            "description": ".NET, React, Angular"
-          },
-          "saas": {
-            "name": "SaaS Product Development",
-            "description": "From concept to launch"
-          },
-          "cloud": {
-            "name": "Cloud Architecture",
-            "description": "Azure infrastructure & DevOps"
-          },
-          "consulting": {
-            "name": "Technical Consulting",
-            "description": "Architecture reviews & optimization"
-          }
-        },
-        "availableFor": "Available for:",
-        "opportunities": [
-          "Full-time: Senior developer roles",
-          "Contract: 3-6 month engagements",
-          "Project: Fixed-scope deliverables",
-          "Consulting: Hourly technical guidance"
-        ],
-        "responseTime": "Response Time:",
-        "responseTimeValue": "Usually within 24 hours"
-      }
-    },
     "footer": {
       "connect": "Let's Connect",
       "rights": "Bartosz Litwa. All rights reserved.",
-      "tagline": "Building DoifyNow as an AI-native company.",
+      "tagline": "Founder of DoifyNow. Building apps for everyday jobs.",
       "ecosystemTitle": "Explore",
       "connectTitle": "Connect",
       "company": "Company",
@@ -207,6 +125,9 @@
     },
     "common": {
       "loading": "Loading…"
+    },
+    "meta": {
+      "title": "Bartosz Litwa | Founder-engineer building DoifyNow"
     }
   },
   "pl": {
@@ -237,57 +158,31 @@
       }
     },
     "hero": {
-      "name": "Bartosz Litwa",
       "badge": "Założyciel i inżynier · Warszawa",
       "greeting": "Cześć, jestem",
-      "currentRoleAria": "Aktualna rola",
-      "role": "Buduję firmę AI-native",
-      "description": "Buduję DoifyNow: połączoną rodzinę wyspecjalizowanych produktów. RentifyNow i PostifyNow prowadzą portfolio obejmujące dom, rozwój osobisty, wdrożenia, wzrost, analitykę i obsługę.",
-      "proofTitle": "Kierunek firmy",
-      "proofHeading": "Wyspecjalizowane produkty, wspólny kierunek",
-      "proofFlowAria": "Cykl produktu DoifyNow od pomysłu przez budowę po działanie",
-      "proofFlow": {
-        "product": "Pomysł",
-        "architecture": "Budowa",
-        "production": "Działanie"
-      },
-      "outcomes": [
-        "RentifyNow dla operacji najmu",
-        "PostifyNow dla operacji treści",
-        "Jedna połączona rodzina produktów"
-      ],
-      "scrollCue": "Poznaj firmę",
-      "specializedIn": "Fundament firmy:",
-      "tech": {
-        "dotnet": ".NET 10 / C#",
-        "angular": "Angular",
-        "azureDevops": "Azure DevOps"
-      },
+      "role": "Tworzę aplikacje do codziennych spraw.",
+      "description": "Wynajem mieszkania. Podział domowych obowiązków. Utrzymanie nawyku. Akceptacja posta. Wdrożenie kodu. Pewność, że serwery działają. Każda z tych spraw ma swoją aplikację, a wszystkie powstają w mojej firmie DoifyNow.",
+      "benchLeftAlt": "Na stole warsztatowym ze sklejki: ceglana kamienica dla RentifyNow, papierowy samolot dla PostifyNow i domek dla lalek dla HouseifyNow.",
+      "benchRightAlt": "Obok nich: płomień dla GoalifyNow, rakieta dla DeployifyNow i latarnia morska dla ObserveifyNow.",
       "cta": {
-        "viewCompany": "Poznaj firmę",
-        "viewWork": "Zobacz produkty",
+        "viewCompany": "Zobacz aplikacje",
         "downloadCv": "Pobierz CV"
       }
     },
     "ecosystem": {
-      "kicker": "DoifyNow · firma AI-native",
-      "title": "Firma AI-native zbudowana jako system produktów",
-      "description": "DoifyNow nadaje wspólny kierunek rodzinie wyspecjalizowanych produktów. Każdy produkt rozwiązuje konkretny problem i zachowuje własną tożsamość.",
-      "companyLabel": "Firma macierzysta i wspólna platforma",
+      "kicker": "Moja firma",
+      "title": "DoifyNow: jedna firma, dziewięć wyspecjalizowanych produktów",
+      "description": "Każdy produkt robi jedną rzecz i ma własną nazwę, wygląd oraz dane klientów.",
+      "companyLabel": "Firma",
       "productsLabel": "Rodzina produktów Now",
-      "productsDescription": "RentifyNow i PostifyNow prowadzą portfolio. Pozostałe produkty rozszerzają ten sam system firmy o sąsiednie procesy.",
-      "verifiedLink": "Odwiedź produkt",
+      "productsDescription": "RentifyNow i PostifyNow są na pierwszym miejscu. Etykieta przy każdym produkcie pokazuje, na jakim jest etapie. Aplikacje mobilne są w fazie beta i nie ma ich jeszcze w sklepach.",
       "visitCompany": "Odwiedź DoifyNow",
       "visitProduct": "Odwiedź produkt",
       "developmentNote": "Brak publicznego linku do produktu",
       "stages": {
         "building": "W budowie",
         "active-build": "Aktywnie rozwijany",
-        "discovery": "Odkrywanie i aktywna budowa"
-      },
-      "system": {
-        "core": "Warstwa firmy",
-        "caption": "Jeden kontekst firmy, wyraźne granice produktów"
+        "discovery": "Rozpoznanie i rozwój"
       },
       "aria": {
         "companyThemes": "Obszary firmy DoifyNow",
@@ -340,66 +235,10 @@
         "viewCredential": "Zobacz certyfikat"
       }
     },
-    "contact": {
-      "title": "Kontakt",
-      "subtitle": "Zbudujmy Coś Wspaniałego",
-      "description": "Niezależnie czy potrzebujesz produktu SaaS, aplikacji enterprise, czy wsparcia technicznego — wnoszę 4+ lat doświadczenia w dostarczaniu oprogramowania produkcyjnego.",
-      "form": {
-        "firstName": "Imię",
-        "lastName": "Nazwisko",
-        "email": "Email",
-        "phone": "Telefon",
-        "subject": "Temat",
-        "message": "Wiadomość",
-        "send": "Wyślij Wiadomość",
-        "sending": "Wysyłanie...",
-        "success": "Wiadomość wysłana! Odpowiem w ciągu 24 godzin.",
-        "error": "Nie udało się wysłać wiadomości. Spróbuj ponownie.",
-        "configError": "Usługa email jest chwilowo niedostępna. Skontaktuj się przez LinkedIn lub email."
-      },
-      "info": {
-        "availability": "Modele Współpracy",
-        "openToWork": "Dostępny do współpracy",
-        "servicesTitle": "W czym mogę pomóc",
-        "methods": {
-          "email": "Email",
-          "linkedin": "LinkedIn",
-          "github": "GitHub",
-          "rentify": "RentifyNow"
-        },
-        "services": {
-          "fullstack": {
-            "name": "Full-Stack Development",
-            "description": ".NET, React, Angular"
-          },
-          "saas": {
-            "name": "Rozwój produktów SaaS",
-            "description": "Od koncepcji do wdrożenia"
-          },
-          "cloud": {
-            "name": "Architektura chmurowa",
-            "description": "Infrastruktura Azure i DevOps"
-          },
-          "consulting": {
-            "name": "Konsulting techniczny",
-            "description": "Przeglądy architektury i optymalizacja"
-          }
-        },
-        "availableFor": "Dostępny na:",
-        "opportunities": [
-          "Pełny etat: Role senior developera",
-          "Kontrakt: Współpraca 3-6 miesięcy",
-          "Projekt: Określony zakres prac",
-          "Konsulting: Wsparcie techniczne godzinowe"
-        ],
-        "responseTime": "Czas odpowiedzi:",
-        "responseTimeValue": "Zwykle w ciągu 24 godzin"
-      }
-    },
     "footer": {
       "connect": "Skontaktuj się",
       "rights": "Bartosz Litwa. Wszelkie prawa zastrzeżone.",
-      "tagline": "Buduję DoifyNow jako firmę AI-native.",
+      "tagline": "Założyciel DoifyNow. Tworzę aplikacje do codziennych spraw.",
       "ecosystemTitle": "Odkrywaj",
       "connectTitle": "Kontakt",
       "company": "Firma",
@@ -417,6 +256,9 @@
     },
     "common": {
       "loading": "Wczytywanie…"
+    },
+    "meta": {
+      "title": "Bartosz Litwa | Założyciel i inżynier, twórca DoifyNow"
     }
   }
 }

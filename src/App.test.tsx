@@ -18,7 +18,7 @@ describe('App', () => {
 
     expect(
       await screen.findByRole('heading', {
-        name: 'An AI-native company, built as a product system'
+        name: 'DoifyNow: one company, nine focused products'
       })
     ).toBeInTheDocument();
 
@@ -67,7 +67,7 @@ describe('App', () => {
     }
     expect(
       within(postifyCard as HTMLElement).getByText(
-        'Hosted active build; live provider publishing remains unverified.'
+        'Live social publishing is not available yet, so deliveries are simulated.'
       )
     ).toBeInTheDocument();
     expect(screen.queryByText('Product page coming later')).not.toBeInTheDocument();
@@ -84,7 +84,7 @@ describe('App', () => {
     await user.click(polishOption);
 
     expect(await screen.findByRole('link', { name: /Doświadczenie/i })).toBeInTheDocument();
-    expect(document.title).toBe('Bartosz Litwa — Twórca firmy AI-native');
+    expect(document.title).toBe('Bartosz Litwa | Założyciel i inżynier, twórca DoifyNow');
   });
 
   it('keeps keyboard focus predictable for the skip link and language menu', async () => {

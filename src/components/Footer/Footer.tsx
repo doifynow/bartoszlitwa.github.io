@@ -3,7 +3,6 @@ import { Col, Container, Row } from 'react-bootstrap';
 import { Github, Linkedin } from 'react-bootstrap-icons';
 import { useLanguage } from '../../hooks/useLanguage';
 import './Footer.css';
-import logo from '../../assets/img/logo.webp';
 
 const Footer = () => {
   const { t } = useLanguage();
@@ -20,7 +19,13 @@ const Footer = () => {
       <Container>
         <Row className="footer-top-row">
           <Col md={4} className="footer-brand-col">
-            <img src={logo} alt={t('footer.aria.logoAlt')} loading="lazy" width="44" height="44" />
+            <img
+              src="/brand-mark.svg"
+              alt={t('footer.aria.logoAlt')}
+              loading="lazy"
+              width="44"
+              height="44"
+            />
             <p className="footer-tagline">{t('footer.tagline')}</p>
           </Col>
           <Col md={4} className="footer-ecosystem-col">

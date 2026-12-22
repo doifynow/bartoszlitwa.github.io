@@ -24,13 +24,8 @@ nav.navbar {
 }
 
 .navbar-brand img {
-  height: 44px;
-  width: 44px;
-  object-fit: contain;
-}
-
-[data-theme='light'] .navbar-brand img {
-  filter: invert(1);
+  height: 40px;
+  width: 40px;
 }
 
 .navbar-nav-links {

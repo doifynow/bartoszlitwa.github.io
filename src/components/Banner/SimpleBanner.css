@@ -1,13 +1,14 @@
 .simple-banner {
-  padding: clamp(7rem, 12vw, 11rem) 0 clamp(3rem, 7vw, 6rem);
+  padding: clamp(7rem, 9vw, 8.5rem) 0 clamp(2.5rem, 5vw, 4.5rem);
   background: var(--bg-primary);
 }
 
-.hero-layout {
+.hero-content {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
   text-align: left;
 }
 
@@ -18,19 +19,20 @@
 }
 
 .hero-name {
-  margin-bottom: 1.25rem;
-  font-size: clamp(2.6rem, 5.5vw, 4.5rem);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
+  margin: 0;
+  font-size: clamp(2.75rem, 6.4vw, 5.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
 }
 
 .hero-title {
-  margin-bottom: 1rem;
-  color: var(--accent-secondary);
-  font-size: clamp(1.2rem, 2.3vw, 1.65rem);
-  font-weight: 500;
-  line-height: 1.35;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .hero-description {
@@ -47,53 +49,137 @@
   gap: 0.75rem;
 }
 
-.delivery-summary {
-  border-left: 3px solid var(--accent-primary);
-  padding-left: clamp(1.25rem, 3vw, 2.5rem);
-}
-
-.delivery-summary h2 {
-  max-width: 20ch;
-  margin-bottom: 1.5rem;
-  font-size: clamp(1.4rem, 2.5vw, 2rem);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-}
-
-.delivery-outcomes {
+.hero-bench {
   display: grid;
-  gap: 1rem;
-  padding-left: 1.1rem;
-  margin-bottom: 1.5rem;
-  color: var(--text-secondary);
+  grid-template-columns: 1fr 1fr;
 }
 
-.delivery-outcomes li::marker {
-  color: var(--accent-secondary);
+.hero-shelf-image {
+  overflow: hidden;
 }
 
-.delivery-flow {
+.hero-shelf-left .hero-shelf-image {
+  border-radius: 16px 0 0 16px;
+}
+
+.hero-shelf-right .hero-shelf-image {
+  border-radius: 0 16px 16px 0;
+}
+
+.hero-shelf-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The brace takes 18.37% of each half; the three objects share the rest equally. */
+.hero-labels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-shelf-left .hero-labels {
+  padding-left: 18.37%;
+}
+
+.hero-shelf-right .hero-labels {
+  padding-right: 18.37%;
+}
+
+.hero-labels a {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-color);
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0.15rem 0.5rem;
+  color: var(--text-primary);
+  text-align: center;
+  text-decoration: none;
+}
+
+.hero-labels img {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.55rem;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--border-color);
+}
+
+.hero-label-name {
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hero-label-address {
   color: var(--text-muted);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.hero-labels a:hover .hero-label-name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+[data-theme='light'] .hero-bench-night,
+html:not([data-theme='light']) .hero-bench-day {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .hero-label-name {
+    font-size: 0.8125rem;
+  }
+
+  .hero-label-address {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
 }
 
 @media (max-width: 767px) {
-  .hero-layout {
+  /* Two shelves, edge to edge. The braces are cropped so the objects and names can be larger. */
+  .hero-bench {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
+    gap: 1rem;
+    margin-inline: -1.25rem;
   }
 
-  .simple-banner {
-    padding-top: 7rem;
+  .hero-shelf .hero-shelf-image {
+    border-radius: 0;
   }
 
-  .delivery-summary h2 {
-    max-width: none;
+  .hero-shelf-image img {
+    aspect-ratio: 1.68;
+    object-fit: cover;
+    object-position: right;
+  }
+
+  .hero-shelf-right .hero-shelf-image img {
+    object-position: left;
+  }
+
+  .hero-shelf .hero-labels {
+    padding-inline: 0;
+  }
+
+  .hero-label-name {
+    font-size: 0.9375rem;
+  }
+
+  .hero-label-address {
+    display: inline;
+    font-size: 0.75rem;
   }
 }
 
@@ -101,5 +187,15 @@
   .hero-actions .btn-modern {
     width: 100%;
     justify-content: center;
+  }
+}
+
+@media (max-width: 374px) {
+  .hero-label-name {
+    font-size: 0.8125rem;
+  }
+
+  .hero-label-address {
+    display: none;
   }
 }

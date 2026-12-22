@@ -19,7 +19,8 @@ const getInitialLanguage = (): Language => {
   } catch {
     // Language selection still works when browser storage is unavailable.
   }
-  return navigator.language.toLowerCase().startsWith('pl') ? 'pl' : 'en';
+  // English is the default for everyone. Polish is a choice, not a guess from the browser.
+  return 'en';
 };
 
 export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) => {
@@ -35,10 +36,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
 
     // Update document language
     document.documentElement.lang = language;
-    document.title =
-      language === 'pl'
-        ? 'Bartosz Litwa — Twórca firmy AI-native'
-        : 'Bartosz Litwa — AI-Native Company Builder';
+    document.title = String(getNestedValue(translations[language], 'meta.title'));
   }, [language]);
 
   const t = (key: string): string => {

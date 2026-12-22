@@ -4,31 +4,39 @@ The portfolio introduces Bartosz Litwa and the DoifyNow product family to prospe
 Its primary journey is introduction, company and product discovery, professional evidence, and contact.
 There is no authenticated application in this repository.
 
-## Direction
+## Direction: the workbench
 
-Preserve the existing Centra typeface, product icons, violet and green identity, bilingual content,
-and React/Bootstrap stack. The company map is the main visual device. Keep its surroundings quiet:
-plain typography, restrained surfaces, and no decorative glow, floating cards, or entrance animations.
+The curly braces from Bartosz's original logo are drawn as thick plywood, painted violet on the face.
+Whatever is being built stands between them. The hero shows one object per app on a plywood bench,
+rendered in 3D. That image carries the personality, so keep everything around it plain: solid
+surfaces, ordinary typography, no glow, floating cards or entrance animations.
 
-- Base: `#050507` dark canvas, `#ffffff` light canvas.
-- Surface: `#0a0a12` dark sections, `#f8f9fa` light sections.
-- Brand: `#6d28d9` violet actions; `#34d399` green context, with `#047857` in light mode.
-- Type: bundled Centra 400 for body copy, 500 for controls and secondary headings, 700 for primary headings.
+- Dark theme: ink `#17141f` canvas, `#1e1a29` sections. Light theme: `#ffffff` canvas, `#f3f0fb` sections.
+- Brand: `#6d28d9` violet for actions and the mark; pencil yellow `#ffc53d` as a small accent on ink only.
+- Type: Gabarito for headings, Hanken Grotesk for text. Both are OFL-licensed, self-hosted and subset
+  to Latin and Polish. The licences are in `src/assets/font`.
+- Mark: `public/brand-mark.svg`, a solid B with a curly brace cut through it. It works on both
+  themes without a filter.
+- Products: an object never stands alone. Wherever one appears, the product's official logo, name and
+  link sit directly beside or under it.
+- Images: `src/assets/bench` holds a day and a night render of the same scene. The active theme picks one.
 - Layout: a shared 1180px container, left-aligned copy, readable line lengths, and content-based spacing.
 
 ```text
 Desktop                       Mobile
-Introduction | Summary        Introduction
-Company copy | Product map    Summary
-Featured products             Company copy
-Supporting products           Product map
-Experience                    Featured / supporting products
-Certifications                Experience / certifications
-Contact                       Contact
+Name        | What I build    Name
+Workbench image               What I build
+Company copy | Product map    Workbench image, edge to edge
+Featured products             Company copy / product map
+Supporting products           Featured / supporting products
+Experience                    Experience / certifications
+Certifications / contact      Contact
 ```
 
+Product copy says what the product does today in the words its own site uses. When a feature is not
+live, the card says so. Mobile apps are described as beta until a store listing is public.
+
 The two leading products retain contained surfaces. Supporting products use simple separated entries.
-This hierarchy follows the existing portfolio priorities rather than treating every product identically.
 The radial company map becomes a wrapping list on narrow screens. Content remains available at every size.
 
 ## Maintenance and acceptance

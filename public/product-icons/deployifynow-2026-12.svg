@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="deployify-mark" x1="16" y1="5.5" x2="16" y2="20" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a7f3d0"/>
+      <stop offset="1" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="30" height="30" rx="8" fill="#0c0e14" stroke="#1d3430"/>
+  <path d="M6 20.5 16 26l10-5.5" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6 14.5 16 20l10-5.5" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16 17V6m-5 4.5 5-5 5 5" stroke="url(#deployify-mark)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

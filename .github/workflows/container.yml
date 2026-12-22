@@ -17,7 +17,7 @@ jobs:
     name: Production container
     runs-on:
       group: Default
-      labels: [self-hosted, Linux, X64]
+      labels: [self-hosted, Linux, X64, fleetsetup]
     timeout-minutes: 15
     steps:
       - name: Check out repository

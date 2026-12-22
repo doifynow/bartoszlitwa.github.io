@@ -23,7 +23,7 @@ describe('App', () => {
     ).toBeInTheDocument();
 
     const productCards = document.querySelectorAll('[data-product-id]');
-    expect(productCards).toHaveLength(10);
+    expect(productCards).toHaveLength(11);
 
     for (const name of [
       'DoifyNow',
@@ -35,7 +35,8 @@ describe('App', () => {
       'ObserveifyNow',
       'LeadifyNow',
       'InsightifyNow',
-      'SupportifyNow'
+      'SupportifyNow',
+      'Tutorimo'
     ]) {
       expect(screen.getByRole('heading', { name })).toBeInTheDocument();
     }
@@ -70,6 +71,16 @@ describe('App', () => {
         'Live social publishing is not available yet, so deliveries are simulated.'
       )
     ).toBeInTheDocument();
+    const tutorimoCard = document.querySelector(
+      '.ecosystem-independent > [data-product-id="tutorimo"]'
+    );
+    expect(tutorimoCard).not.toBeNull();
+    expect(within(tutorimoCard as HTMLElement).getByRole('link')).toHaveAttribute(
+      'href',
+      'https://tutorimo.com/'
+    );
+    expect(document.querySelector('.company-card a[href="https://tutorimo.com/"]')).toBeNull();
+    await waitFor(() => expect(document.querySelectorAll('.hero-labels a')).toHaveLength(7));
     expect(screen.queryByText('Product page coming later')).not.toBeInTheDocument();
   });
 

@@ -30,9 +30,9 @@
       "badge": "Founder-engineer · Warsaw, Poland",
       "greeting": "Hi, I’m",
       "role": "I build apps for everyday jobs.",
-      "description": "Renting out a flat. Sharing the chores. Keeping a habit. Getting a post approved. Shipping code. Knowing the servers are up. Each job gets its own app, and they all come from my company, DoifyNow.",
-      "benchLeftAlt": "On a plywood workbench: a brick apartment house for RentifyNow, a paper plane for PostifyNow and a doll's house for HouseifyNow.",
-      "benchRightAlt": "Next to them: a flame for GoalifyNow, a rocket for DeployifyNow and a lighthouse for ObserveifyNow.",
+      "description": "Renting out a flat. Sharing the chores. Keeping a habit. Getting a post approved. Shipping code. Knowing the servers are up. Practising for a maths exam. Each job gets its own app, and most of them come from my company, DoifyNow.",
+      "benchLeftAlt": "On a plywood workbench: a brick apartment house for RentifyNow, a paper plane for PostifyNow, a doll's house for HouseifyNow and a flame for GoalifyNow.",
+      "benchRightAlt": "Next to them: a rocket for DeployifyNow, a lighthouse for ObserveifyNow and Rimo the dragon for Tutorimo.",
       "cta": {
         "viewCompany": "See the apps",
         "downloadCv": "Download CV"
@@ -45,6 +45,8 @@
       "companyLabel": "The company",
       "productsLabel": "The Now product family",
       "productsDescription": "RentifyNow and PostifyNow come first. The label on each product shows how far along it is. The mobile apps are in beta and not in the app stores yet.",
+      "independentLabel": "Also built by me",
+      "independentDescription": "Tutorimo is a separate app, not a DoifyNow product.",
       "visitCompany": "Visit DoifyNow",
       "visitProduct": "Visit product",
       "developmentNote": "No public product link yet",
@@ -161,9 +163,9 @@
       "badge": "Założyciel i inżynier · Warszawa",
       "greeting": "Cześć, jestem",
       "role": "Tworzę aplikacje do codziennych spraw.",
-      "description": "Wynajem mieszkania. Podział domowych obowiązków. Utrzymanie nawyku. Akceptacja posta. Wdrożenie kodu. Pewność, że serwery działają. Każda z tych spraw ma swoją aplikację, a wszystkie powstają w mojej firmie DoifyNow.",
-      "benchLeftAlt": "Na stole warsztatowym ze sklejki: ceglana kamienica dla RentifyNow, papierowy samolot dla PostifyNow i domek dla lalek dla HouseifyNow.",
-      "benchRightAlt": "Obok nich: płomień dla GoalifyNow, rakieta dla DeployifyNow i latarnia morska dla ObserveifyNow.",
+      "description": "Wynajem mieszkania. Podział domowych obowiązków. Utrzymanie nawyku. Akceptacja posta. Wdrożenie kodu. Pewność, że serwery działają. Nauka do egzaminu z matematyki. Każda z tych spraw ma swoją aplikację, a większość powstaje w mojej firmie DoifyNow.",
+      "benchLeftAlt": "Na stole warsztatowym ze sklejki: ceglana kamienica dla RentifyNow, papierowy samolot dla PostifyNow, domek dla lalek dla HouseifyNow i płomień dla GoalifyNow.",
+      "benchRightAlt": "Obok nich: rakieta dla DeployifyNow, latarnia morska dla ObserveifyNow i smok Rimo dla Tutorimo.",
       "cta": {
         "viewCompany": "Zobacz aplikacje",
         "downloadCv": "Pobierz CV"
@@ -176,6 +178,8 @@
       "companyLabel": "Firma",
       "productsLabel": "Rodzina produktów Now",
       "productsDescription": "RentifyNow i PostifyNow są na pierwszym miejscu. Etykieta przy każdym produkcie pokazuje, na jakim jest etapie. Aplikacje mobilne są w fazie beta i nie ma ich jeszcze w sklepach.",
+      "independentLabel": "Też mojego autorstwa",
+      "independentDescription": "Tutorimo to osobna aplikacja, a nie produkt DoifyNow.",
       "visitCompany": "Odwiedź DoifyNow",
       "visitProduct": "Odwiedź produkt",
       "developmentNote": "Brak publicznego linku do produktu",

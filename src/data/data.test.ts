@@ -14,7 +14,8 @@ const expectedProductStages = {
   observeifynow: 'building',
   leadifynow: 'discovery',
   insightifynow: 'discovery',
-  supportifynow: 'discovery'
+  supportifynow: 'discovery',
+  tutorimo: 'building'
 } as const;
 
 const expectedProductUrls = {
@@ -27,7 +28,8 @@ const expectedProductUrls = {
   observeifynow: 'https://observeifynow.com/',
   leadifynow: 'https://leadify.doifynow.com/',
   insightifynow: 'https://insight.doifynow.com/',
-  supportifynow: 'https://support.doifynow.com/'
+  supportifynow: 'https://support.doifynow.com/',
+  tutorimo: 'https://tutorimo.com/'
 } as const;
 
 const scalarPaths = (value: unknown, prefix = ''): string[] => {
@@ -101,6 +103,11 @@ describe('portfolio data', () => {
     const doifyNow = products.find((product) => product.id === 'doifynow');
     expect(doifyNow?.role.en.toLowerCase()).toContain('parent company');
     expect(doifyNow?.role.pl.toLowerCase()).toContain('firma macierzysta');
+
+    // Tutorimo is built by Bartosz but is not a DoifyNow product.
+    const independent = products.filter((product) => 'independent' in product);
+    expect(independent.map((product) => product.id)).toEqual(['tutorimo']);
+    expect(independent[0].availability?.en).toContain('Tasks and hints are in Polish');
   });
 
   it('keeps IDs and required collections unique and populated', () => {

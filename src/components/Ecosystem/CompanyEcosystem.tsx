@@ -15,8 +15,65 @@ const CompanyEcosystem = () => {
   const company = products[0];
   const productFamily = products
     .slice(1)
+    .filter((product) => !product.independent)
     .sort((a, b) => Number(featuredIds.has(b.id)) - Number(featuredIds.has(a.id)));
+  const independentProducts = products.filter((product) => product.independent);
   const stageLabel = (stage: ProductStage) => t(`ecosystem.stages.${stage}`);
+
+  const renderCard = (product: Product) => {
+    const titleId = `${product.id}-title`;
+    const tags = resolveLocalizedField(product.tags, language);
+    const isFeatured = product.independent || featuredIds.has(product.id);
+
+    return (
+      <article
+        key={product.id}
+        className={`product-card${isFeatured ? ' product-card-featured' : ''}`}
+        data-product-id={product.id}
+        data-stage={product.stage}
+        aria-labelledby={titleId}
+      >
+        <header className="product-card-header">
+          <img src={product.icon} alt="" width="52" height="52" loading="lazy" />
+          <div>
+            <h4 id={titleId}>{product.name}</h4>
+            <span className="stage-label" data-stage={product.stage}>
+              {stageLabel(product.stage)}
+            </span>
+          </div>
+        </header>
+        <p className="product-role">{resolveLocalizedField(product.role, language)}</p>
+        <p className="product-description">
+          {resolveLocalizedField(product.description, language)}
+        </p>
+        {product.availability && (
+          <p className="product-availability">
+            {resolveLocalizedField(product.availability, language)}
+          </p>
+        )}
+        <div className="product-card-bottom">
+          <ul className="product-tags" aria-label={t('ecosystem.aria.productThemes')}>
+            {tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+          {product.url ? (
+            <a
+              href={product.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${t('ecosystem.visitProduct')} ${product.name}`}
+            >
+              {product.name}
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          ) : (
+            <span className="development-note">{t('ecosystem.developmentNote')}</span>
+          )}
+        </div>
+      </article>
+    );
+  };
 
   return (
     <section className="ecosystem" id="ecosystem" aria-labelledby="ecosystem-heading">
@@ -108,62 +165,15 @@ const CompanyEcosystem = () => {
             <p>{t('ecosystem.productsDescription')}</p>
           </div>
 
-          <div className="product-grid">
-            {productFamily.map((product) => {
-              const titleId = `${product.id}-title`;
-              const tags = resolveLocalizedField(product.tags, language);
-              const isFeatured = featuredIds.has(product.id);
+          <div className="product-grid">{productFamily.map(renderCard)}</div>
+        </div>
 
-              return (
-                <article
-                  key={product.id}
-                  className={`product-card${isFeatured ? ' product-card-featured' : ''}`}
-                  data-product-id={product.id}
-                  data-stage={product.stage}
-                  aria-labelledby={titleId}
-                >
-                  <header className="product-card-header">
-                    <img src={product.icon} alt="" width="52" height="52" loading="lazy" />
-                    <div>
-                      <h4 id={titleId}>{product.name}</h4>
-                      <span className="stage-label" data-stage={product.stage}>
-                        {stageLabel(product.stage)}
-                      </span>
-                    </div>
-                  </header>
-                  <p className="product-role">{resolveLocalizedField(product.role, language)}</p>
-                  <p className="product-description">
-                    {resolveLocalizedField(product.description, language)}
-                  </p>
-                  {product.availability && (
-                    <p className="product-availability">
-                      {resolveLocalizedField(product.availability, language)}
-                    </p>
-                  )}
-                  <div className="product-card-bottom">
-                    <ul className="product-tags" aria-label={t('ecosystem.aria.productThemes')}>
-                      {tags.map((tag) => (
-                        <li key={tag}>{tag}</li>
-                      ))}
-                    </ul>
-                    {product.url ? (
-                      <a
-                        href={product.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`${t('ecosystem.visitProduct')} ${product.name}`}
-                      >
-                        {product.name}
-                        <ArrowUpRight aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <span className="development-note">{t('ecosystem.developmentNote')}</span>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
+        <div className="ecosystem-independent">
+          <div>
+            <h3>{t('ecosystem.independentLabel')}</h3>
+            <p>{t('ecosystem.independentDescription')}</p>
           </div>
+          {independentProducts.map(renderCard)}
         </div>
       </Container>
     </section>

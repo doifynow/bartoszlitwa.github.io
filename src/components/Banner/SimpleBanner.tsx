@@ -5,30 +5,44 @@ import productsData from '../../data/products.json';
 import type { Product } from '../../types';
 import dayLeft from '../../assets/bench/day-left.webp';
 import dayLeftSmall from '../../assets/bench/day-left-small.webp';
+import dayLeftPhone from '../../assets/bench/day-left-phone.webp';
 import dayRight from '../../assets/bench/day-right.webp';
 import dayRightSmall from '../../assets/bench/day-right-small.webp';
+import dayRightPhone from '../../assets/bench/day-right-phone.webp';
 import nightLeft from '../../assets/bench/night-left.webp';
 import nightLeftSmall from '../../assets/bench/night-left-small.webp';
+import nightLeftPhone from '../../assets/bench/night-left-phone.webp';
 import nightRight from '../../assets/bench/night-right.webp';
 import nightRightSmall from '../../assets/bench/night-right-small.webp';
+import nightRightPhone from '../../assets/bench/night-right-phone.webp';
 import './SimpleBanner.css';
 
 const products = productsData as Product[];
 
-// Two halves of one bench: side by side on wide screens, stacked as shelves on phones.
+// Two parts of one bench. On phones each part is its own shelf, rendered with wider spacing.
 // `ids` follow the objects in the picture, so every object has its product right under it.
 const SHELVES = [
   {
     side: 'left',
     alt: 'hero.benchLeftAlt',
-    ids: ['rentifynow', 'postifynow', 'houseifynow'],
-    images: { day: [dayLeft, dayLeftSmall], night: [nightLeft, nightLeftSmall] }
+    ids: ['rentifynow', 'postifynow', 'houseifynow', 'goalifynow'],
+    width: 1400,
+    sizes: '(max-width: 1180px) 56vw, 638px',
+    images: {
+      day: [dayLeft, dayLeftSmall, dayLeftPhone],
+      night: [nightLeft, nightLeftSmall, nightLeftPhone]
+    }
   },
   {
     side: 'right',
     alt: 'hero.benchRightAlt',
-    ids: ['goalifynow', 'deployifynow', 'observeifynow'],
-    images: { day: [dayRight, dayRightSmall], night: [nightRight, nightRightSmall] }
+    ids: ['deployifynow', 'observeifynow', 'tutorimo'],
+    width: 1100,
+    sizes: '(max-width: 1180px) 44vw, 502px',
+    images: {
+      day: [dayRight, dayRightSmall, dayRightPhone],
+      night: [nightRight, nightRightSmall, nightRightPhone]
+    }
   }
 ];
 
@@ -63,22 +77,21 @@ const SimpleBanner = () => {
           </div>
         </div>
         <div className="hero-bench">
-          {SHELVES.map(({ side, alt, ids, images }) => (
+          {SHELVES.map(({ side, alt, ids, width, sizes, images }) => (
             <div key={side} className={`hero-shelf hero-shelf-${side}`}>
               <div className="hero-shelf-image">
                 {/* Both are lazy so the browser only fetches the one the theme displays. */}
-                {Object.entries(images).map(([theme, [large, small]]) => (
-                  <img
-                    key={theme}
-                    className={`hero-bench-${theme}`}
-                    src={large}
-                    srcSet={`${small} 640w, ${large} 1200w`}
-                    sizes="(max-width: 767px) 122vw, (max-width: 1180px) 50vw, 570px"
-                    alt={t(alt)}
-                    width="1200"
-                    height="573"
-                    loading="lazy"
-                  />
+                {Object.entries(images).map(([theme, [large, small, phone]]) => (
+                  <picture key={theme} className={`hero-bench-${theme}`}>
+                    <source media="(max-width: 767px)" srcSet={phone} />
+                    <img
+                      src={large}
+                      srcSet={`${small} ${width / 2}w, ${large} ${width}w`}
+                      sizes={sizes}
+                      alt={t(alt)}
+                      loading="lazy"
+                    />
+                  </picture>
                 ))}
               </div>
               <ul className="hero-labels">

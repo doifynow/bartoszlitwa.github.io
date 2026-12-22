@@ -208,5 +208,29 @@
       "en": "The public demo uses sample data and does not contact customers.",
       "pl": "Publiczne demo używa przykładowych danych i nie kontaktuje się z klientami."
     }
+  },
+  {
+    "id": "tutorimo",
+    "name": "Tutorimo",
+    "icon": "/product-icons/tutorimo.png",
+    "stage": "building",
+    "independent": true,
+    "role": {
+      "en": "Maths practice for Poland's eighth-grade exam.",
+      "pl": "Matematyka do egzaminu ósmoklasisty."
+    },
+    "description": {
+      "en": "Students solve exam tasks by hand, line by line. If they ask for help, AI points to the wrong line and asks a guiding question. A teacher can see the board live.",
+      "pl": "Uczeń rozwiązuje zadania egzaminacyjne odręcznie, linia po linii. Na jego prośbę AI wskazuje błędną linię i zadaje pytanie naprowadzające. Nauczyciel widzi tablicę na żywo."
+    },
+    "tags": {
+      "en": ["Maths", "Exam practice", "Handwriting"],
+      "pl": ["Matematyka", "Przygotowanie do egzaminu", "Pismo odręczne"]
+    },
+    "url": "https://tutorimo.com/",
+    "availability": {
+      "en": "In a pilot with a small group of students. Tasks and hints are in Polish.",
+      "pl": "W pilotażu z małą grupą uczniów. Zadania i podpowiedzi są po polsku."
+    }
   }
 ]

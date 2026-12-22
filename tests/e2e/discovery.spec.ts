@@ -182,7 +182,8 @@ test('keeps factual identity schema without unsupported software rich-result cla
     }
   );
   const family = graph.find((item: { '@type': string }) => item['@type'] === 'ItemList');
-  expect(family.numberOfItems).toBe(products.length - 1);
+  const independent = products.filter((product) => product.independent);
+  expect(family.numberOfItems).toBe(products.length - 1 - independent.length);
   expect(family.numberOfItems).toBe(family.itemListElement.length);
   for (const entry of family.itemListElement) {
     expect(entry.item['@type']).toBe('Thing');
@@ -193,6 +194,13 @@ test('keeps factual identity schema without unsupported software rich-result cla
     await expect(page.locator('.product-card h4').filter({ hasText: entry.item.name })).toHaveCount(
       1
     );
+  }
+  for (const product of independent) {
+    expect(graph.find((item: { name?: string }) => item.name === product.name)).toMatchObject({
+      url: product.url,
+      description: product.role.en,
+      creator: { '@id': 'https://litwa.dev/#bartosz-litwa' }
+    });
   }
   expect(JSON.stringify(schema)).not.toMatch(/aggregateRating|"review"|"offers"/);
 });

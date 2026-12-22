@@ -8,7 +8,7 @@ There is no authenticated application in this repository.
 
 The curly braces from Bartosz's original logo are drawn as thick plywood, painted violet on the face.
 Whatever is being built stands between them. The hero shows one object per app on a plywood bench,
-rendered in 3D. That image carries the personality, so keep everything around it plain: solid
+rendered in 3D: six DoifyNow apps and Tutorimo. That image carries the personality, so keep everything around it plain: solid
 surfaces, ordinary typography, no glow, floating cards or entrance animations.
 
 - Dark theme: ink `#17141f` canvas, `#1e1a29` sections. Light theme: `#ffffff` canvas, `#f3f0fb` sections.
@@ -19,7 +19,10 @@ surfaces, ordinary typography, no glow, floating cards or entrance animations.
   themes without a filter.
 - Products: an object never stands alone. Wherever one appears, the product's official logo, name and
   link sit directly beside or under it.
+- Tutorimo: built by Bartosz but not a DoifyNow product. `independent` in `products.json` keeps it out of
+  the product family, its count and its map, and gives it its own group below them.
 - Images: `src/assets/bench` holds a day and a night render of the same scene. The active theme picks one.
+  Desktop splits one bench after the fourth object. Phones show two shelves from the `*-phone.webp` files.
 - Layout: a shared 1180px container, left-aligned copy, readable line lengths, and content-based spacing.
 
 ```text

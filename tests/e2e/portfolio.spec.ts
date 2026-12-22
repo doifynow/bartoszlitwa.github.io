@@ -10,7 +10,8 @@ const PRODUCT_NAMES = [
   'ObserveifyNow',
   'LeadifyNow',
   'InsightifyNow',
-  'SupportifyNow'
+  'SupportifyNow',
+  'Tutorimo'
 ] as const;
 
 const VERIFIED_HOSTED_PRODUCT_URLS = {
@@ -18,7 +19,8 @@ const VERIFIED_HOSTED_PRODUCT_URLS = {
   ObserveifyNow: 'https://observeifynow.com/',
   LeadifyNow: 'https://leadify.doifynow.com/',
   InsightifyNow: 'https://insight.doifynow.com/',
-  SupportifyNow: 'https://support.doifynow.com/'
+  SupportifyNow: 'https://support.doifynow.com/',
+  Tutorimo: 'https://tutorimo.com/'
 } as const;
 
 const openPortfolio = async (page: Page) => {
@@ -90,7 +92,7 @@ test.describe('portfolio journeys', () => {
 
     const ecosystem = page.locator('#ecosystem');
     await ecosystem.scrollIntoViewIfNeeded();
-    const cards = ecosystem.locator('.product-grid > article[data-product-id]');
+    const cards = ecosystem.locator('article.product-card[data-product-id]');
     await expect(cards).toHaveCount(PRODUCT_NAMES.length - 1);
     await expect(ecosystem.locator('.company-card[data-product-id="doifynow"]')).toContainText(
       'DoifyNow'
@@ -412,10 +414,11 @@ test.describe('portfolio journeys', () => {
     const cards = ecosystem.locator('.product-grid > article[data-product-id]');
     await expect(cards.nth(0)).toContainText('RentifyNow');
     await expect(cards.nth(1)).toContainText('PostifyNow');
+    // Tutorimo is not a DoifyNow product, so it is outside the company map and the family grid.
     const systemIcons = ecosystem.locator('.company-system img');
     const cardIcons = cards.locator('.product-card-header img');
-    await expect(systemIcons).toHaveCount(PRODUCT_NAMES.length);
-    await expect(cardIcons).toHaveCount(PRODUCT_NAMES.length - 1);
+    await expect(systemIcons).toHaveCount(PRODUCT_NAMES.length - 1);
+    await expect(cardIcons).toHaveCount(PRODUCT_NAMES.length - 2);
 
     const iconSources = await systemIcons.evaluateAll((images) =>
       images.map((image) => (image as HTMLImageElement).getAttribute('src'))
@@ -436,7 +439,8 @@ test.describe('responsive review regressions', () => {
         .toBeGreaterThan(0);
     }
     const labels = page.locator('.hero-labels a');
-    await expect(labels).toHaveCount(6);
+    await expect(labels).toHaveCount(7);
+    await expect(labels.last()).toHaveAttribute('href', 'https://tutorimo.com/');
     await expect(labels.first()).toContainText('RentifyNow');
     await expect(labels.first()).toHaveAttribute('href', 'https://rentifynow.com/en/');
     const downloadPromise = page.waitForEvent('download');

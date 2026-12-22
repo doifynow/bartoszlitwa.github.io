@@ -212,6 +212,30 @@ a.system-product:hover {
   gap: 1.5rem;
 }
 
+.ecosystem-independent {
+  display: grid;
+  grid-template-columns: 0.6fr 1.4fr;
+  gap: 1.25rem 2rem;
+  align-items: start;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  text-align: left;
+}
+
+.ecosystem-independent h3 {
+  margin-bottom: 0.55rem;
+  color: var(--text-primary);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+}
+
+.ecosystem-independent > .product-card {
+  grid-column: auto;
+}
+
+.ecosystem-independent > div > p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
 .product-card {
   display: flex;
   min-width: 0;
@@ -421,6 +445,10 @@ a.system-product:hover {
   .ecosystem-group-heading {
     grid-template-columns: 1fr;
     gap: 0.55rem;
+  }
+
+  .ecosystem-independent {
+    grid-template-columns: 1fr;
   }
 
   .product-grid {

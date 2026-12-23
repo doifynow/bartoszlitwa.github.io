@@ -173,6 +173,10 @@ test('keeps factual identity schema without unsupported software rich-result cla
   await page.goto('/');
   const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText());
   const graph = schema['@graph'];
+  expect(graph[0]).toMatchObject({
+    '@type': 'ProfilePage',
+    dateModified: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T00:00:00Z$/)
+  });
   expect(graph.find((item: { '@type': string }) => item['@type'] === 'Organization')).toMatchObject(
     {
       name: 'DoifyNow',

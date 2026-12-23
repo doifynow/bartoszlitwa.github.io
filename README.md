@@ -80,7 +80,8 @@ development/build dependencies. Individual commands remain available as `npm run
 `npm run audit`.
 
 GitHub Actions runs the same gate and additionally builds the production container. Dependabot
-checks npm, Docker base images, and GitHub Actions weekly.
+checks npm, Docker base images, and GitHub Actions weekly; its pull requests auto-merge once
+`Required CI gate` passes, without having to be up to date with `main`.
 
 Custom CI and container validation use fleet self-hosted Linux runners. Node setup explicitly
 disables GitHub package-manager caching; neither workflow uploads artifacts to GitHub. Dependabot

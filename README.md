@@ -27,8 +27,13 @@ system, or native mobile app here. Technology names in portfolio content describ
 the sections normally loaded on scroll. Readers and crawlers receive the actual headings, content,
 links, and corresponding styles without running JavaScript. The browser mounts the interactive app
 over this snapshot and restores the existing language/theme preferences; no server runtime is needed.
-The root remains the only page URL, with hash navigation. It opens in English for
-everyone, and Polish is a client-side choice that is remembered.
+English lives at `/` and Polish at `/pl/`; both are prerendered, link to each other with `hreflang`
+and use hash navigation. The root opens in English for everyone. Choosing Polish moves the visitor to
+`/pl/` and is remembered.
+
+The same build step writes the JSON-LD and `llms.txt` from `src/data`, so product facts have one
+source. After a content change, update `lastmod` in `public/sitemap.xml`; once the release is live, run
+`npm run indexnow` to tell Bing and the other IndexNow engines about the sitemap URLs.
 
 Main runtime components:
 

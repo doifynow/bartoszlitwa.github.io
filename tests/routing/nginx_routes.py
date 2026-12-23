@@ -75,7 +75,7 @@ class StaticRoutingTests(unittest.TestCase):
             return response.status, response.headers, response.read()
 
     def test_homepage_and_hash_navigation_remain_available(self):
-        for path in ("/", "/#ecosystem", "/#experience", "/index.html"):
+        for path in ("/", "/#ecosystem", "/#experience", "/index.html", "/pl", "/pl/"):
             with self.subTest(path=path):
                 status, headers, body = self.fetch(path)
                 self.assertEqual(status, 200)
@@ -84,7 +84,7 @@ class StaticRoutingTests(unittest.TestCase):
 
     def test_discovery_documents_and_built_assets_remain_available(self):
         asset = next((ROOT / "build/assets").glob("*.js"))
-        for path in ("/robots.txt", "/sitemap.xml", "/Bartosz_Litwa_CV.pdf", f"/assets/{asset.name}"):
+        for path in ("/robots.txt", "/sitemap.xml", "/llms.txt", "/Bartosz_Litwa_CV.pdf", f"/assets/{asset.name}"):
             with self.subTest(path=path):
                 status, _, body = self.fetch(path)
                 self.assertEqual(status, 200)

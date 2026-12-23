@@ -65,8 +65,8 @@ health check, `no-new-privileges`, and bounded JSON logs.
 `compose/docker-compose.webapp.yml` is a compatibility mirror. Until it is consolidated, every
 service change must be applied to both files and both must pass `docker compose config`.
 
-Unknown or removed paths must return HTTP 404, not the homepage with HTTP 200. Navigation uses
-root hash anchors, so it does not require a catch-all SPA fallback. Verify `/`, `/sitemap.xml`,
+Unknown or removed paths must return HTTP 404, not the homepage with HTTP 200. The only pages
+are `/` and `/pl/`, so no catch-all SPA fallback is needed. Verify `/`, `/pl/`, `/sitemap.xml`,
 `/robots.txt`, a fingerprinted asset, and an unknown path after each rollout.
 With Nginx installed locally, run `python3 tests/routing/nginx_routes.py` after the build to verify
 the repository configuration on an isolated localhost listener.

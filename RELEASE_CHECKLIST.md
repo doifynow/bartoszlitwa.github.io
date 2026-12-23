@@ -35,6 +35,8 @@
 
 - `robots.txt`, `sitemap.xml`, manifest, canonical, Open Graph image, and JSON-LD match the current
   company/product narrative without asserting unverified pricing, availability, or maturity.
+- `/pl/` returns the Polish page with its own canonical, and `/llms.txt` lists the current products.
+- After a content change, `npm run indexnow` is accepted once the release is live.
 - HTTP permanently redirects to HTTPS.
 - HTTPS returns HSTS, CSP, clickjacking, MIME-sniffing, referrer, and permissions headers.
 - `index.html` is not cached; fingerprinted JS/CSS/WebP assets are immutable.

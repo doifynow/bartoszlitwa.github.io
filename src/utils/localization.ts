@@ -1,5 +1,8 @@
 type Locale = 'en' | 'pl';
 
+/** Each language has one public address. */
+export const LANGUAGE_PATHS: Record<Locale, string> = { en: '/', pl: '/pl/' };
+
 export type LocalizedField<T> = T | { en: T; pl: T };
 
 export const resolveLocalizedField = <T>(value: LocalizedField<T>, language: Locale): T => {

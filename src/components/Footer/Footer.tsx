@@ -2,10 +2,12 @@ import React from 'react';
 import { Col, Container, Row } from 'react-bootstrap';
 import { Github, Linkedin } from 'react-bootstrap-icons';
 import { useLanguage } from '../../hooks/useLanguage';
+import { LANGUAGE_PATHS } from '../../utils/localization';
 import './Footer.css';
 
 const Footer = () => {
-  const { t } = useLanguage();
+  const { language, setLanguage, t } = useLanguage();
+  const otherLanguage = language === 'en' ? 'pl' : 'en';
   const hireMeUrl = 'https://www.linkedin.com/in/bartoszlitwa/';
 
   const sectionLinks = [
@@ -81,6 +83,20 @@ const Footer = () => {
                 <a href="#ecosystem">DoifyNow</a>
                 <span className="footer-sep">·</span>
                 <a href="mailto:bartosz.litwa@proton.me">bartosz.litwa@proton.me</a>
+                <span className="footer-sep">·</span>
+                {/* A real link, so crawlers can reach the other language's page. */}
+                <a
+                  href={LANGUAGE_PATHS[otherLanguage]}
+                  hrefLang={otherLanguage}
+                  lang={otherLanguage}
+                  onClick={(event) => {
+                    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+                    event.preventDefault();
+                    setLanguage(otherLanguage);
+                  }}
+                >
+                  {otherLanguage === 'pl' ? 'Polski' : 'English'}
+                </a>
               </p>
             </div>
           </Col>

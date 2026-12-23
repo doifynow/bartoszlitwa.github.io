@@ -4,8 +4,10 @@ import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 import NavBar from './components/NavBar/NavBar';
 import LazySection from './components/LazySection/LazySection';
 import CompanyEcosystem from './components/Ecosystem/CompanyEcosystem';
+import About from './components/About/About';
 import { createSectionObserver } from './utils/umami';
 import { useLanguage } from './hooks/useLanguage';
+import type { Language } from './types';
 import './App.css';
 
 const TRACKED_SECTIONS = [
@@ -29,7 +31,7 @@ const LoadingFallback = () => {
   );
 };
 
-function App() {
+function App({ initialLanguage }: { initialLanguage?: Language }) {
   useEffect(() => {
     const observer = createSectionObserver(TRACKED_SECTIONS);
     if (!observer) return;
@@ -57,7 +59,7 @@ function App() {
 
   return (
     <ErrorBoundary>
-      <LanguageProvider>
+      <LanguageProvider initialLanguage={initialLanguage}>
         <div className="App">
           <NavBar />
           <main id="main-content" tabIndex={-1}>
@@ -75,6 +77,7 @@ function App() {
                 <Certifications />
               </Suspense>
             </LazySection>
+            <About />
             <LazySection sectionId="footer" fallback={<LoadingFallback />} minHeight={260}>
               <Suspense fallback={<LoadingFallback />}>
                 <Footer />

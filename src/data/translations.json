@@ -129,7 +129,34 @@
       "loading": "Loading…"
     },
     "meta": {
-      "title": "Bartosz Litwa | Founder-engineer building DoifyNow"
+      "title": "Bartosz Litwa | Founder-engineer building DoifyNow",
+      "description": "Founder-engineer in Warsaw. I build DoifyNow’s apps for renting, chores, habits, posts and servers, and Tutorimo for maths exam practice."
+    },
+    "about": {
+      "title": "About Bartosz Litwa",
+      "description": "Short answers to the questions people ask first.",
+      "items": [
+        {
+          "question": "Who is Bartosz Litwa?",
+          "answer": "Bartosz Litwa is a founder-engineer in Warsaw, Poland. He founded DoifyNow and works at KPMG as a Senior Test Automation Engineer and Full Stack .NET Engineer."
+        },
+        {
+          "question": "What is DoifyNow?",
+          "answer": "DoifyNow is the software company Bartosz Litwa founded. It is building nine products, each for one job: RentifyNow, PostifyNow, HouseifyNow, GoalifyNow, DeployifyNow, ObserveifyNow, LeadifyNow, InsightifyNow and SupportifyNow."
+        },
+        {
+          "question": "Which technologies does he work with?",
+          "answer": "At KPMG he builds and tests cloud applications with .NET, Angular, Azure and Azure DevOps. He holds four Microsoft Azure certifications: AZ-900, AI-900, DP-900 and AZ-204."
+        },
+        {
+          "question": "Is Tutorimo a DoifyNow product?",
+          "answer": "No. Tutorimo is a separate app by Bartosz Litwa. Students use it to practise for the maths part of Poland's eighth-grade exam, and it is in a pilot with a small group."
+        },
+        {
+          "question": "How can I contact him?",
+          "answer": "Write to bartosz.litwa@proton.me or send a message on LinkedIn."
+        }
+      ]
     }
   },
   "pl": {
@@ -262,7 +289,34 @@
       "loading": "Wczytywanie…"
     },
     "meta": {
-      "title": "Bartosz Litwa | Założyciel i inżynier, twórca DoifyNow"
+      "title": "Bartosz Litwa | Założyciel i inżynier, twórca DoifyNow",
+      "description": "Założyciel i inżynier z Warszawy. Tworzę aplikacje DoifyNow do najmu, obowiązków, nawyków, postów i serwerów oraz Tutorimo do nauki matematyki."
+    },
+    "about": {
+      "title": "O Bartoszu Litwie",
+      "description": "Krótkie odpowiedzi na pytania, które padają najczęściej na początku.",
+      "items": [
+        {
+          "question": "Kim jest Bartosz Litwa?",
+          "answer": "Bartosz Litwa to założyciel i inżynier z Warszawy. Założył firmę DoifyNow, a w KPMG pracuje jako starszy inżynier automatyzacji testów i inżynier Full Stack .NET."
+        },
+        {
+          "question": "Czym jest DoifyNow?",
+          "answer": "DoifyNow to firma programistyczna, którą założył Bartosz Litwa. Tworzy dziewięć produktów, każdy do jednej sprawy: RentifyNow, PostifyNow, HouseifyNow, GoalifyNow, DeployifyNow, ObserveifyNow, LeadifyNow, InsightifyNow i SupportifyNow."
+        },
+        {
+          "question": "Z jakich technologii korzysta?",
+          "answer": "W KPMG tworzy i testuje aplikacje chmurowe w .NET, Angular, Azure i Azure DevOps. Ma cztery certyfikaty Microsoft Azure: AZ-900, AI-900, DP-900 i AZ-204."
+        },
+        {
+          "question": "Czy Tutorimo to produkt DoifyNow?",
+          "answer": "Nie. Tutorimo to osobna aplikacja Bartosza Litwy. Uczniowie przygotowują się w niej do egzaminu ósmoklasisty z matematyki. Trwa pilotaż z małą grupą."
+        },
+        {
+          "question": "Jak się skontaktować?",
+          "answer": "Napisz na bartosz.litwa@proton.me albo wyślij wiadomość na LinkedIn."
+        }
+      ]
     }
   }
 }

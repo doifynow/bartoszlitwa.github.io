@@ -18,6 +18,9 @@
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
     <link rel="canonical" href="https://litwa.dev/" />
+    <link rel="alternate" hreflang="en" href="https://litwa.dev/" />
+    <link rel="alternate" hreflang="pl" href="https://litwa.dev/pl/" />
+    <link rel="alternate" hreflang="x-default" href="https://litwa.dev/" />
 
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="Bartosz Litwa | Founder-engineer building DoifyNow" />
@@ -35,6 +38,7 @@
     <meta property="og:url" content="https://litwa.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="pl_PL" />
     <meta property="og:site_name" content="Bartosz Litwa" />
 
     <!-- Twitter Card Meta Tags -->
@@ -46,193 +50,7 @@
     />
     <meta name="twitter:image" content="https://litwa.dev/social-preview-seven-apps.jpg" />
 
-    <!-- Conservative structured data for the person, company, portfolio, and product family. -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Person",
-            "@id": "https://litwa.dev/#bartosz-litwa",
-            "name": "Bartosz Litwa",
-            "jobTitle": ["Founder of DoifyNow", "Full Stack .NET Engineer"],
-            "description": "Founder-engineer building DoifyNow, a family of nine focused software products, and Tutorimo, a maths practice app.",
-            "url": "https://litwa.dev/",
-            "image": "https://litwa.dev/social-preview-seven-apps.jpg",
-            "sameAs": [
-              "https://www.linkedin.com/in/bartoszlitwa/",
-              "https://github.com/BartoszLitwa"
-            ],
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Warsaw",
-              "addressCountry": "PL"
-            },
-            "alumniOf": {
-              "@type": "CollegeOrUniversity",
-              "name": "Polish-Japanese Academy of Information Technology"
-            },
-            "worksFor": {
-              "@type": "Organization",
-              "name": "KPMG"
-            },
-            "knowsAbout": [
-              ".NET",
-              "C#",
-              "Angular",
-              "TypeScript",
-              "Azure",
-              "Azure DevOps",
-              "Software product development",
-              "Cloud infrastructure",
-              "AI-native company building"
-            ]
-          },
-          {
-            "@type": "Organization",
-            "@id": "https://litwa.dev/#doifynow",
-            "name": "DoifyNow",
-            "description": "An AI-native software company founded by Bartosz Litwa and the parent of nine focused products.",
-            "url": "https://doifynow.com/",
-            "logo": "https://litwa.dev/product-icons/doifynow.png",
-            "sameAs": ["https://github.com/doifynow"],
-            "founder": {
-              "@id": "https://litwa.dev/#bartosz-litwa"
-            }
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://litwa.dev/#portfolio",
-            "name": "Bartosz Litwa Portfolio",
-            "description": "Portfolio covering the DoifyNow product family, Tutorimo and Bartosz Litwa's professional experience.",
-            "url": "https://litwa.dev/",
-            "author": {
-              "@id": "https://litwa.dev/#bartosz-litwa"
-            },
-            "about": [
-              {
-                "@id": "https://litwa.dev/#doifynow"
-              },
-              {
-                "@id": "https://litwa.dev/#product-family"
-              },
-              {
-                "@id": "https://litwa.dev/#tutorimo"
-              }
-            ]
-          },
-          {
-            "@type": "ItemList",
-            "@id": "https://litwa.dev/#product-family",
-            "name": "DoifyNow product family",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "item": {
-                  "@type": "Thing",
-                  "name": "RentifyNow",
-                  "description": "Rental management for landlords and tenants.",
-                  "url": "https://rentifynow.com/en/"
-                }
-              },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "item": {
-                  "@type": "Thing",
-                  "name": "HouseifyNow",
-                  "description": "Shared chores, cleaning and shopping for a household.",
-                  "url": "https://houseifynow.com/"
-                }
-              },
-              {
-                "@type": "ListItem",
-                "position": 3,
-                "item": {
-                  "@type": "Thing",
-                  "name": "GoalifyNow",
-                  "description": "Goals, habits, workouts and meals in one record.",
-                  "url": "https://goalifynow.com/"
-                }
-              },
-              {
-                "@type": "ListItem",
-                "position": 4,
-                "item": {
-                  "@type": "Thing",
-                  "name": "DeployifyNow",
-                  "description": "From a GitHub push to a running app.",
-                  "url": "https://deployifynow.com/"
-                }
-              },
-              {
-                "@type": "ListItem",
-                "position": 5,
-                "item": {
-                  "@type": "Thing",
-                  "name": "PostifyNow",
-                  "description": "Social posts that need a yes before they go out.",
-                  "url": "https://postifynow.app/"
-                }
-              },
-              {
-                "@type": "ListItem",
-                "position": 6,
-                "item": {
-                  "@type": "Thing",
-                  "name": "ObserveifyNow",
-                  "description": "Proxmox, Beszel and Uptime Kuma on one screen.",
-                  "url": "https://observeifynow.com/"
-                }
-              },
-              {
-                "@type": "ListItem",
-                "position": 7,
-                "item": {
-                  "@type": "Thing",
-                  "name": "LeadifyNow",
-                  "description": "Property inquiries with a clear next step.",
-                  "url": "https://leadify.doifynow.com/"
-                }
-              },
-              {
-                "@type": "ListItem",
-                "position": 8,
-                "item": {
-                  "@type": "Thing",
-                  "name": "InsightifyNow",
-                  "description": "Product metrics you can trace to their source.",
-                  "url": "https://insight.doifynow.com/"
-                }
-              },
-              {
-                "@type": "ListItem",
-                "position": 9,
-                "item": {
-                  "@type": "Thing",
-                  "name": "SupportifyNow",
-                  "description": "Support answers with evidence, approved by a person.",
-                  "url": "https://support.doifynow.com/"
-                }
-              }
-            ],
-            "numberOfItems": 9
-          },
-          {
-            "@type": "CreativeWork",
-            "@id": "https://litwa.dev/#tutorimo",
-            "name": "Tutorimo",
-            "description": "Maths practice for Poland's eighth-grade exam.",
-            "url": "https://tutorimo.com/",
-            "inLanguage": "pl",
-            "creator": {
-              "@id": "https://litwa.dev/#bartosz-litwa"
-            }
-          }
-        ]
-      }
-    </script>
+    <!-- scripts/prerender.mjs adds the JSON-LD and the Polish values for /pl/. -->
     <link rel="manifest" href="/manifest.json" />
     <title>Bartosz Litwa | Founder-engineer building DoifyNow</title>
     <link rel="icon" href="/favicon.ico?v=2026-12" sizes="any" />

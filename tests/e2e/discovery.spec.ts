@@ -135,6 +135,7 @@ test('opens in English for a Polish browser and keeps a saved Polish choice', as
     await page.evaluate(() => localStorage.setItem('preferred-language', 'pl'));
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('lang', 'pl');
+    await expect(page).toHaveURL('/pl/');
   } finally {
     await context.close();
   }
@@ -203,4 +204,45 @@ test('keeps factual identity schema without unsupported software rich-result cla
     });
   }
   expect(JSON.stringify(schema)).not.toMatch(/aggregateRating|"review"|"offers"/);
+});
+
+test('gives Polish its own indexable page and keeps both languages linked', async ({
+  page,
+  request
+}) => {
+  const [english, polish, sitemap, llms] = await Promise.all(
+    ['/', '/pl/', '/sitemap.xml', '/llms.txt'].map(async (path) => {
+      const response = await request.get(path);
+      expect(response.status(), path).toBe(200);
+      return response.text();
+    })
+  );
+  for (const [html, lang, url] of [
+    [english, 'en', 'https://litwa.dev/'],
+    [polish, 'pl', 'https://litwa.dev/pl/']
+  ]) {
+    expect(html).toContain(`<html lang="${lang}">`);
+    expect(html).toContain(`<link rel="canonical" href="${url}" />`);
+    expect(html).toContain(`<meta property="og:url" content="${url}" />`);
+    expect(html).toContain('hreflang="en" href="https://litwa.dev/"');
+    expect(html).toContain('hreflang="pl" href="https://litwa.dev/pl/"');
+    expect(sitemap).toContain(`<loc>${url}</loc>`);
+  }
+  expect(english).toContain('Who is Bartosz Litwa?');
+  expect(polish).toContain('Kim jest Bartosz Litwa?');
+  expect(polish).toContain('Starszy inżynier automatyzacji testów');
+  for (const product of products) {
+    expect(polish).toContain(product.role.pl);
+    expect(llms).toContain(`[${product.name}](${product.url})`);
+  }
+
+  // The browser app keeps the page's language, and the footer link moves between the two.
+  await page.goto('/pl/');
+  await expect(page.locator('html[data-theme]')).toHaveAttribute('lang', 'pl');
+  expect(await page.evaluate(() => localStorage.getItem('preferred-language'))).toBeNull();
+  await page.locator('#footer').scrollIntoViewIfNeeded();
+  await page.locator('footer a[hreflang="en"]').click();
+  await expect(page).toHaveURL('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://litwa.dev/');
 });

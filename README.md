@@ -79,6 +79,9 @@ development/build dependencies. Individual commands remain available as `npm run
 `npm run lint`, `npm run typecheck`, `npm run test:coverage`, `npm run build`, `npm run test:e2e`, and
 `npm run audit`.
 
+`tsc` comes from TypeScript 7 (`@typescript/native`). The `typescript` package stays on the TypeScript
+6 API because `typescript-eslint` does not support 7 yet; merge the two once it does.
+
 GitHub Actions runs the same gate and additionally builds the production container. Dependabot
 checks npm, Docker base images, and GitHub Actions weekly; its pull requests auto-merge once
 `Required CI gate` passes, without having to be up to date with `main`.

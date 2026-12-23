@@ -20,8 +20,8 @@ concurrency:
 jobs:
   required:
     name: Required CI gate
-    # Skip Dependabot PRs to save runner time; a skipped job reports success.
-    if: github.event_name != 'pull_request_target' || github.event.pull_request.user.login != 'dependabot[bot]'
+    # Never skip this job for Dependabot: a skipped required check reports success,
+    # so auto-merge would land untested updates, and its merges do not trigger main CI.
     runs-on:
       group: Default
       labels: [self-hosted, Linux, X64, fleetsetup]

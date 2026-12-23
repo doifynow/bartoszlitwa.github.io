@@ -241,8 +241,12 @@ test('gives Polish its own indexable page and keeps both languages linked', asyn
   await expect(page.locator('html[data-theme]')).toHaveAttribute('lang', 'pl');
   expect(await page.evaluate(() => localStorage.getItem('preferred-language'))).toBeNull();
   await page.locator('#footer').scrollIntoViewIfNeeded();
+  await page.evaluate(() => (window.location.hash = 'certifications'));
   await page.locator('footer a[hreflang="en"]').click();
-  await expect(page).toHaveURL('/');
+  await expect(page).toHaveURL('/#certifications');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://litwa.dev/');
+  await page.goBack();
+  await expect(page).toHaveURL('/pl/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pl');
 });

@@ -53,6 +53,13 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({
     document.title = String(getNestedValue(translations[language], 'meta.title'));
   }, [language]);
 
+  useEffect(() => {
+    // Back and Forward can cross between the two pages without a reload.
+    const followAddress = () => setLanguage(languageOfPath(window.location.pathname));
+    window.addEventListener('popstate', followAddress);
+    return () => window.removeEventListener('popstate', followAddress);
+  }, []);
+
   const t = (key: string): string => {
     const value = get<string>(key, key);
     if (typeof value !== 'string') {

@@ -32,7 +32,8 @@ export function structuredData(language, dateModified) {
         name: meta.title,
         description: meta.description,
         inLanguage: language,
-        dateModified,
+        // Google wants a time and zone here; the sitemap keeps the plain date.
+        dateModified: `${dateModified}T00:00:00Z`,
         isPartOf: website,
         primaryImageOfPage: image,
         mainEntity: person

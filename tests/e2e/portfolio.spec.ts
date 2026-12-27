@@ -579,6 +579,17 @@ test('restores section destinations on a normal-motion reload', async ({ page })
     await page.goto(`/#${section}`, { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator(`#${section} h2`)).toBeInViewport();
+    if (section === 'engineering') {
+      // Let the browser restore the fragment before the final font and banner layout.
+      await page.route(/\.woff2$/, async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 350));
+        await route.continue();
+      });
+      await page.route(/SimpleBanner-.*\.js$/, async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        await route.continue();
+      });
+    }
     await page.reload({ waitUntil: 'domcontentloaded' });
     // The static heading can intersect before React restores the fragment and loads the banner.
     await expect(page.locator('html')).toHaveAttribute('data-theme', /^(light|dark)$/);

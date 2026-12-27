@@ -2,6 +2,7 @@ import pages from '../data/engineering.json';
 import type { Language } from '../types';
 import { LANGUAGE_PATHS, rememberLanguage } from '../utils/localization';
 import { useTheme } from '../hooks/useTheme';
+import LanguagePair from './LanguagePair';
 import ShardBalance from './ShardBalance';
 import Calculator from './Calculator';
 import { notes } from './notes';
@@ -55,12 +56,13 @@ export default function EngineeringPage({ path, language }: { path: Path; langua
               {link && (
                 <>
                   {' '}
-                  <a href={home + link.path + '/'}>{link.label}</a>
+                  <a href={home + link.path + '/' + (link.fragment ?? '')}>{link.label}</a>
                 </>
               )}
             </p>
           </section>
         ))}
+        {path === 'work/react-prerendering' && <LanguagePair language={language} />}
         <section>
           <h2>{pl ? 'Źródła' : 'Sources'}</h2>
           <ul>

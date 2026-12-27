@@ -1,7 +1,7 @@
 import type pages from '../data/engineering.json';
 
 type Path = keyof typeof pages;
-type Section = [string, string, { path: Path; label: string }?];
+type Section = [string, string, { path: Path; label: string; fragment?: string }?];
 interface Note {
   en: Section[];
   pl: Section[];
@@ -269,7 +269,12 @@ export const notes: Record<Path, Note> = {
       ],
       [
         'What does a language test need to prove?',
-        'Start on the English homepage with no saved preference. Open the language menu and choose Polski. The document language should change to pl, the address to /pl/ and the heading to “Kim jest Bartosz Litwa?”. Reload and verify the same heading again.'
+        'Start on the English homepage with no saved preference. Open the language menu and choose Polski. The document language should change to pl, the address to /pl/ and the heading to “Kim jest Bartosz Litwa?”. Reload and verify the same heading again.',
+        {
+          path: 'work/react-prerendering',
+          fragment: '#hreflang',
+          label: 'Check canonical and hreflang links in both HTML responses'
+        }
       ],
       [
         'Which waits can I remove?',
@@ -287,7 +292,12 @@ export const notes: Record<Path, Note> = {
       ],
       [
         'Co powinien sprawdzić test języka?',
-        'Otwórz angielską stronę główną bez zapisanego wyboru. W menu języka wybierz Polski. Dokument powinien mieć język pl, adres /pl/ i nagłówek „Kim jest Bartosz Litwa?”. Odśwież stronę i sprawdź nagłówek ponownie.'
+        'Otwórz angielską stronę główną bez zapisanego wyboru. W menu języka wybierz Polski. Dokument powinien mieć język pl, adres /pl/ i nagłówek „Kim jest Bartosz Litwa?”. Odśwież stronę i sprawdź nagłówek ponownie.',
+        {
+          path: 'work/react-prerendering',
+          fragment: '#hreflang',
+          label: 'Sprawdź canonical i hreflang w obu odpowiedziach HTML'
+        }
       ],
       [
         'Kiedy można usunąć stałe opóźnienie?',
@@ -349,6 +359,14 @@ export const notes: Record<Path, Note> = {
       [
         'Google Search Central · hreflang',
         'https://developers.google.com/search/docs/specialty/international/localized-versions'
+      ],
+      [
+        'Google Search Central · canonical',
+        'https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls'
+      ],
+      [
+        'Google Search Central · x-default',
+        'https://developers.google.com/search/blog/2023/05/x-default'
       ]
     ],
     related: ['work/selenium-to-playwright']

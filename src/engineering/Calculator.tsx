@@ -1,6 +1,42 @@
 import { useState } from 'react';
 import { calculators, type ToolPath } from './calculators';
+import type { ReservePlan } from './reserve';
 import type { Language } from '../types';
+
+function Worksheet({ plan, pl }: { plan: ReservePlan; pl: boolean }) {
+  const format = new Intl.NumberFormat(pl ? 'pl-PL' : 'en-US');
+  return (
+    <div className="worksheet">
+      <table>
+        <caption>{pl ? 'Po awarii jednego węzła (GiB)' : 'After one node fails (GiB)'}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{pl ? 'Wariant' : 'Scenario'}</th>
+            <th scope="col">{pl ? 'Rezerwa na węzeł' : 'Reserve per node'}</th>
+            <th scope="col">{pl ? 'Dla gości łącznie' : 'Total for guests'}</th>
+            <th scope="col">{pl ? 'Bilans' : 'Balance'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {plan.rows.map((row) => (
+            <tr key={row.label}>
+              <th scope="row">{row.label}</th>
+              <td>{format.format(row.reserve)}</td>
+              <td>{format.format(row.capacity)}</td>
+              <td>{format.format(row.balance)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <a
+        download="proxmox-ram.csv"
+        href={'data:text/csv;charset=utf-8,' + encodeURIComponent('\uFEFF' + plan.csv)}
+      >
+        {pl ? 'Pobierz arkusz z wynikami (CSV)' : 'Download planning worksheet (CSV)'}
+      </a>
+    </div>
+  );
+}
 
 export default function Calculator({ path, language }: { path: ToolPath; language: Language }) {
   const pl = language === 'pl';
@@ -55,7 +91,7 @@ export default function Calculator({ path, language }: { path: ToolPath; languag
           {result && 'headline' in result ? (
             <>
               <strong>{result.headline}</strong>
-              {result.detail}
+              {result.detail} {result.plan?.summary}
             </>
           ) : pl ? (
             'Popraw zaznaczone pola.'
@@ -63,6 +99,7 @@ export default function Calculator({ path, language }: { path: ToolPath; languag
             'Correct the highlighted fields.'
           )}
         </output>
+        {result && 'plan' in result && result.plan && <Worksheet plan={result.plan} pl={pl} />}
         <noscript>
           {pl ? 'Włącz JavaScript, aby zmienić dane.' : 'Enable JavaScript to change the example.'}
         </noscript>

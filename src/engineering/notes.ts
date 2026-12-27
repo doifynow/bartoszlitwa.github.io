@@ -16,6 +16,10 @@ export const notes: Record<Path, Note> = {
         'Subtract the memory reserved for the host and storage from each node, then multiply by the number of surviving nodes. Enter the full memory budget for all guests, including those that need to restart. This model assumes equal nodes and no memory overcommit.'
       ],
       [
+        'How do I set the reserve?',
+        'Budget for the host OS, Proxmox services and storage overhead such as ZFS or Ceph. Replace the sample figures with measurements under load. To find the limit, divide guest RAM by the surviving node count, round up to 0.01 GiB and subtract from one node’s RAM. For 100 GiB across three surviving 64 GiB nodes, that gives 64 − 33.34 = 30.66 GiB. Rounding the reserve up to 30.67 GiB would leave only 99.99 GiB for guests.'
+      ],
+      [
         'Can the guests actually restart?',
         'Check the biggest guest against one node first. Three 32 GiB guests need 96 GiB in total, yet they cannot fit on two 56 GiB nodes. Each node can take only one. Check placement rules, quorum, CPU and access to storage separately.'
       ],
@@ -30,6 +34,10 @@ export const notes: Record<Path, Note> = {
         'Od pamięci każdego węzła odejmij rezerwę na system hosta i obsługę dysków. Pomnóż wynik przez liczbę sprawnych węzłów. Wpisz sumę przydziałów wszystkich gości, także tych wymagających restartu. Model zakłada jednakowe węzły i brak nadprzydziału pamięci.'
       ],
       [
+        'Jak wyznaczyć rezerwę?',
+        'Uwzględnij system hosta, usługi Proxmox i pamięć potrzebną np. na ZFS lub Ceph. Zastąp przykładowe liczby pomiarami pod obciążeniem. Aby wyznaczyć limit, podziel RAM gości przez liczbę sprawnych węzłów, zaokrąglij w górę do 0,01 GiB i odejmij wynik od pamięci jednego węzła. Dla 100 GiB na trzech sprawnych węzłach po 64 GiB limit to 64 − 33,34 = 30,66 GiB. Przy rezerwie 30,67 GiB gościom zostałoby tylko 99,99 GiB.'
+      ],
+      [
         'Czy uda się uruchomić wszystkich gości?',
         'Najpierw porównaj największą maszynę z limitem jednego węzła. Trzy maszyny po 32 GiB potrzebują łącznie 96 GiB, ale nie zmieszczą się na dwóch węzłach po 56 GiB. Każdy pomieści tylko jedną. Osobno sprawdź reguły rozmieszczenia, kworum, CPU i dostęp do dysków.'
       ],
@@ -41,7 +49,7 @@ export const notes: Record<Path, Note> = {
     sources: [
       [
         'Proxmox VE · Hardware requirements',
-        'https://proxmox.com/en/products/proxmox-virtual-environment/requirements'
+        'https://www.proxmox.com/en/products/proxmox-virtual-environment/requirements'
       ],
       [
         'Proxmox VE · Administration guide (PDF)',

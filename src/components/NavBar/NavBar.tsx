@@ -26,22 +26,45 @@ const NavBar = () => {
     const target = document.getElementById(hash.slice(1));
     if (!target) return;
 
+    const main = document.getElementById('main-content');
+    if (!main) return;
+
+    const controller = new AbortController();
+    const { signal } = controller;
     const scrollToTarget = () => {
-      target.scrollIntoView({ behavior: 'instant' });
+      if (!signal.aborted && window.location.hash === hash) {
+        target.scrollIntoView({ behavior: 'instant' });
+      }
     };
 
+    // Reach lazy targets first. The banner and web fonts can still shift the whole page.
     const frameId = window.requestAnimationFrame(scrollToTarget);
-    const mutationObserver = new MutationObserver(() => {
-      if (target.querySelector('[role="status"]')) return;
-      scrollToTarget();
-      mutationObserver.disconnect();
-    });
-    mutationObserver.observe(target, { childList: true, subtree: true });
-
-    return () => {
-      window.cancelAnimationFrame(frameId);
-      mutationObserver.disconnect();
+    const restoreAfterLayout = () => {
+      if (!document.getElementById('hero-heading')) return;
+      if (target.hasAttribute('data-lazy-section') && target.querySelector('[role="status"]'))
+        return;
+      observer.disconnect();
+      void Promise.resolve(document.fonts?.ready).then(() => {
+        if (signal.aborted) return;
+        window.requestAnimationFrame(() => {
+          scrollToTarget();
+          controller.abort();
+        });
+      });
     };
+    const observer = new MutationObserver(restoreAfterLayout);
+    observer.observe(main, { childList: true, subtree: true });
+
+    const cancel = () => {
+      controller.abort();
+      window.cancelAnimationFrame(frameId);
+      observer.disconnect();
+    };
+    for (const event of ['pointerdown', 'wheel', 'touchstart', 'keydown', 'hashchange']) {
+      window.addEventListener(event, cancel, { passive: true, signal });
+    }
+    restoreAfterLayout();
+    return cancel;
   }, []);
 
   useEffect(() => {

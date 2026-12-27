@@ -47,10 +47,18 @@ export default function EngineeringPage({ path, language }: { path: Path; langua
         ) : (
           isTool(path) && <Calculator path={path} language={language} />
         )}
-        {note[language].map(([heading, text]) => (
+        {note[language].map(([heading, text, link]) => (
           <section key={heading}>
             <h2>{heading}</h2>
-            <p>{text}</p>
+            <p>
+              {text}
+              {link && (
+                <>
+                  {' '}
+                  <a href={home + link.path + '/'}>{link.label}</a>
+                </>
+              )}
+            </p>
           </section>
         ))}
         <section>

@@ -22,8 +22,10 @@ function field(label: string, example: number, min: number, max: number, integer
 interface Calculator {
   fields: Field[];
   example: string;
+  queryPages?: string[];
   result: (
-    values: number[]
+    values: number[],
+    queryHundredths: (number | undefined)[]
   ) => { headline: string; detail: string; plan?: ReservePlan } | { error: string; index: number };
 }
 
@@ -67,21 +69,47 @@ export function calculators(language: Language): Record<ToolPath, Calculator> {
     'tools/cosmos-db-ru': {
       fields: [
         field(pl ? 'Odczyty punktowe na sekundę' : 'Point reads per second', 200, 0, 1000000, true),
-        field(pl ? 'RU na odczyt' : 'RU per point read', 1, 0.01, 1000000),
-        field(pl ? 'Zapytania na sekundę' : 'Queries per second', 30, 0, 1000000, true),
-        field(pl ? 'RU na całe zapytanie' : 'RU per complete query', 12.5, 0.01, 1000000)
+        field(pl ? 'RU na odczyt' : 'RU per point read', 1, 0, 1000000),
+        field(
+          pl ? 'Wykonania zapytania na sekundę' : 'Query executions per second',
+          30,
+          0,
+          1000000,
+          true
+        )
       ],
+      queryPages: pl ? ['5,25\n1,5\n5,75', '6,25\n3,75'] : ['5.25\n1.5\n5.75', '6.25\n3.75'],
       example: pl
-        ? '200 odczytów po 1 RU i 30 zapytań po 12,5 RU w tej samej sekundzie zużywa 575 RU. Same zapytania zużywają 375 RU.'
-        : '200 reads at 1 RU and 30 queries at 12.5 RU in the same second use 575 RU. Queries alone account for 375 RU.',
-      result: ([reads, readCharge, queries, queryCharge]) => {
-        const a = reads * readCharge,
-          b = queries * queryCharge;
+        ? 'Załóżmy, że druga strona A jest pusta. Jej koszt nadal się liczy. Razem to 5,25 + 1,50 + 5,75 = 12,50 RU. Przy 30 wykonaniach na sekundę pominięcie tej strony zaniżyłoby wynik o 45 RU/s. Wariant B zużywa 6,25 + 3,75 = 10 RU. Przy 200 odczytach po 1 RU na sekundę otrzymujemy 575 RU/s dla A i 500 RU/s dla B.'
+        : 'Suppose the second page of A returns no items. Its charge still counts. The total is 5.25 + 1.50 + 5.75 = 12.50 RU. At 30 executions per second, skipping that page would understate demand by 45 RU/s. B uses 6.25 + 3.75 = 10 RU. With 200 point reads per second at 1 RU each, A needs 575 RU/s and B needs 500 RU/s.',
+      result: ([reads, readCharge, queries], [a = 0, b]) => {
+        // Query totals are already in hundredths. Keep products and differences integral.
+        const points = reads * Math.round(readCharge * 100);
+        const rate = (hundredths: number) => n(hundredths / 100) + ' RU/s';
+        const scenario = (charge: number) =>
+          pl
+            ? `${n(charge / 100)} RU na zapytanie × ${n(queries)}/s = ${rate(charge * queries)}.`
+            : `${n(charge / 100)} RU per query × ${n(queries)}/s = ${rate(charge * queries)}.`;
+        const details = [
+          pl ? `Odczyty punktowe zużywają ${rate(points)}.` : `Point reads use ${rate(points)}.`,
+          'A · ' + scenario(a)
+        ];
+        if (b !== undefined) {
+          const delta = b * queries - a * queries;
+          details.push(
+            'B · ' + scenario(b),
+            (pl ? 'Łącznie B' : 'B total') +
+              ' · ' +
+              rate(points + b * queries) +
+              ' (B − A = ' +
+              (delta > 0 ? '+' : '') +
+              rate(delta) +
+              ').'
+          );
+        }
         return {
-          headline: n(a + b) + ' RU/s',
-          detail: pl
-            ? `Odczyty punktowe zużywają ${n(a)} RU/s, a zapytania ${n(b)} RU/s.`
-            : `Point reads use ${n(a)} RU/s and queries use ${n(b)} RU/s.`
+          headline: 'A · ' + rate(points + a * queries),
+          detail: details.join('\n')
         };
       }
     },

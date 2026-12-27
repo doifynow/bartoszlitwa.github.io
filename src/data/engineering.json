@@ -12,11 +12,11 @@
   "tools/cosmos-db-ru": {
     "en": {
       "title": "Azure Cosmos DB RU/s calculator",
-      "description": "Estimate peak throughput from measured request charges. Separate point reads from queries and see which consumes more request units per second."
+      "description": "Sum page charges for one Cosmos DB query and compare two query variants at the same rate of point reads and executions."
     },
     "pl": {
       "title": "Kalkulator RU/s dla Azure Cosmos DB",
-      "description": "Oszacuj szczytowe zużycie RU/s na podstawie pomiarów. Porównaj koszt odczytów punktowych i zapytań w jednostkach żądania na sekundę."
+      "description": "Zsumuj koszty stron jednego zapytania Cosmos DB i porównaj dwa warianty przy tej samej liczbie odczytów punktowych i wykonań na sekundę."
     }
   },
   "tools/playwright-shards": {

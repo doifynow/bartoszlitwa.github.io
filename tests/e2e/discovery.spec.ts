@@ -482,3 +482,74 @@ test('replays a second run without leaking its timings into shard assignments', 
   await page.locator('aside a').first().click();
   await expect(page).toHaveURL('/pl/tools/playwright-shards/');
 });
+
+test('checks both prerendered translations and reveals repairs without JavaScript', async ({
+  browser,
+  baseURL,
+  viewport
+}) => {
+  const page = await browser.newPage({ baseURL, viewport, javaScriptEnabled: false });
+  try {
+    const path = 'work/react-prerendering/';
+    const en = 'https://litwa.dev/' + path;
+    const pl = 'https://litwa.dev/pl/' + path;
+    for (const home of ['/', '/pl/']) {
+      await page.goto(home + 'work/selenium-to-playwright/');
+      const target = home + path + '#hreflang';
+      await page.locator(`a[href="${target}"]`).press('Enter');
+      await expect(page).toHaveURL(target);
+      const exercise = page.locator('#hreflang');
+      await expect(exercise.getByRole('heading', { level: 2 })).toBeInViewport();
+      await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        home === '/' ? en : pl
+      );
+      await expect(page.locator('head link[rel="alternate"][hreflang]')).toHaveCount(3);
+      for (const [locale, url] of Object.entries({ en, pl, 'x-default': en })) {
+        await expect(
+          page.locator(`head link[rel="alternate"][hreflang="${locale}"]`)
+        ).toHaveAttribute('href', url);
+      }
+      for (const [url, destination] of [
+        [en, '/' + path],
+        [pl, '/pl/' + path]
+      ]) {
+        await page.keyboard.press('Tab');
+        const link = exercise.getByRole('link', { name: url });
+        await expect(link).toBeFocused();
+        await expect(link).toHaveAttribute('href', destination);
+      }
+      await expect(exercise.getByRole('cell')).toHaveText([
+        'EN',
+        'PL',
+        'EN',
+        'EN',
+        'PL',
+        'PL',
+        'EN',
+        'EN'
+      ]);
+      const repairs = [
+        `<link rel="alternate" hreflang="en" href="${en}">`,
+        `<link rel="alternate" hreflang="pl" href="${pl}">`,
+        `<link rel="canonical" href="${pl}">`
+      ];
+      await page.keyboard.press('Tab');
+      for (const [index, tag] of repairs.entries()) {
+        const summary = exercise.locator('summary').nth(index);
+        await expect(summary).toBeFocused();
+        await page.keyboard.press('Enter');
+        const code = exercise.locator('code').nth(index);
+        await expect(code).toBeVisible();
+        await expect(code).toHaveText(tag);
+        await page.keyboard.press('Tab');
+      }
+      await expect(page.locator('body link[rel="canonical"], body link[hreflang]')).toHaveCount(0);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
+      ).toBe(true);
+    }
+  } finally {
+    await page.close();
+  }
+});

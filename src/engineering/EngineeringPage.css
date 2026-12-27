@@ -181,3 +181,58 @@
   padding-top: 0.9rem;
   min-height: 44px;
 }
+
+#hreflang {
+  overflow-wrap: anywhere;
+}
+.pair-reference {
+  background: var(--bg-secondary);
+  padding: clamp(0.75rem, 3vw, 1.25rem);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+.pair-reference p {
+  margin-bottom: 0.3rem;
+  font-size: 1rem;
+}
+.pair-reference strong {
+  display: inline-block;
+  min-width: 2rem;
+  color: var(--accent-secondary);
+}
+.pair-reference table {
+  width: 100%;
+  text-align: center;
+}
+.pair-reference caption {
+  caption-side: top;
+  color: var(--text-secondary);
+}
+.pair-reference th,
+.pair-reference td {
+  border-top: 1px solid var(--border-hover);
+  padding: 0.4rem 0;
+}
+.pair-reference th:first-child {
+  text-align: left;
+}
+#hreflang h3 {
+  font-size: 1.25rem;
+  margin: 1.5rem 0 0.5rem;
+}
+#hreflang details {
+  border-bottom: 1px solid var(--border-hover);
+}
+#hreflang summary {
+  color: var(--link-color);
+  font-weight: 600;
+  padding: 0.7rem 0;
+  min-height: 44px;
+}
+#hreflang code {
+  display: block;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+}

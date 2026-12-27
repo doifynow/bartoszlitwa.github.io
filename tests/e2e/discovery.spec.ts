@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import products from '../../src/data/products.json' with { type: 'json' };
 
@@ -29,7 +30,13 @@ for (const javaScriptEnabled of [false, true]) {
       }
       const observe = page.locator('[data-product-id="observeifynow"]');
       await expect(observe).toContainText('native app, which is still in testing');
-      await expect(observe.getByRole('link')).toHaveText('ObserveifyNow');
+      await expect(observe.getByRole('link', { name: /ObserveifyNow/ })).toHaveText(
+        'ObserveifyNow'
+      );
+      await expect(observe.getByRole('link', { name: /RAM reserve/ })).toHaveAttribute(
+        'href',
+        '/tools/proxmox-ram/'
+      );
       if (javaScriptEnabled) {
         await page.evaluate(() => {
           localStorage.setItem('preferred-language', 'pl');
@@ -296,6 +303,13 @@ test('links both languages to static engineering answers and interactive example
       });
       expect(body).toContain(`<h1>${schema.name}</h1>`);
       titles.add(schema.name);
+      if (suffix === 'tools/proxmox-ram/') {
+        expect(body).toContain(
+          pl ? 'Limit rezerwy na węzeł wynosi 16 GiB' : 'The reserve limit is 16 GiB'
+        );
+        expect(body).toContain(pl ? '30,67 GiB' : '30.67 GiB');
+        expect(body).toContain('download="proxmox-ram.csv"');
+      }
       if (suffix === 'tools/playwright-shard-balance/') {
         expect(body).toContain(pl ? 'o 4 s wolniejszy' : '4 s slower');
         expect(body).toContain('cart, profile, export');
@@ -306,21 +320,48 @@ test('links both languages to static engineering answers and interactive example
     }
   }
   expect(titles.size).toBe(14);
-  await page.goto('/pl/tools/proxmox-ram/');
+  await page.goto('/pl/');
+  await page
+    .locator('[data-product-id="observeifynow"] a[href="/pl/tools/proxmox-ram/"]')
+    .press('Enter');
+  await expect(page).toHaveURL('/pl/tools/proxmox-ram/');
+  const worksheet = page.getByRole('link', { name: /CSV/ });
   await expect(page.locator('output')).toContainText('16 GiB zapasu');
   const fields = page.getByRole('textbox');
   await fields.nth(2).fill('64');
   await expect(fields.nth(2)).toHaveAttribute('aria-invalid', 'true');
   await expect(page.locator('output')).not.toContainText('GiB');
+  await expect(worksheet).toHaveCount(0);
   await fields.nth(2).fill('8,5');
   await fields.last().fill('112');
   await expect(page.locator('output')).toContainText('1 GiB niedoboru');
+  await fields.first().fill('4');
+  await fields.last().fill('100');
+  await expect(page.locator('output')).toContainText('30,66 GiB');
+  await expect(page.getByRole('row').last()).toContainText('99,99');
+  const downloading = page.waitForEvent('download');
+  await worksheet.press('Enter');
+  const file = await downloading;
+  expect(file.suggestedFilename()).toBe('proxmox-ram.csv');
+  const csv = await readFile(await file.path(), 'utf8');
+  expect(csv).toContain('Twój plan;4;64;100;8,5;55,5;166,5;66,5');
+  expect(csv).toContain('Limit;4;64;100;30,66;33,34;100,02;0,02');
+  expect(csv).toContain('Powyżej;4;64;100;30,67;33,33;99,99;-0,01');
+  await fields.last().fill('192.01');
+  await expect(page.locator('output')).toContainText('Nawet bez rezerwy');
+  await expect(page.getByRole('row').last()).toContainText('-0,01');
+  await fields.last().fill('0');
+  await expect(page.getByRole('row')).toHaveCount(2);
   await page.getByRole('button', { name: 'Przywróć przykład' }).click();
   await expect(page.locator('output')).toContainText('16 GiB zapasu');
   await page.evaluate(() => localStorage.setItem('preferred-language', 'pl'));
   await page.locator('nav a[hreflang="en"]').click();
   await expect(page).toHaveURL('/tools/proxmox-ram/');
   await expect(page.locator('output')).toContainText('16 GiB spare');
+  await expect(page.getByRole('row').last()).toContainText('-0.02');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true
+  );
   await page.locator('aside a[href="/#engineering"]').click();
   await expect(page.locator('html[data-theme]')).toHaveAttribute('lang', 'en');
   await expect(page).toHaveURL('/#engineering');

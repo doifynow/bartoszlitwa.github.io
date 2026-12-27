@@ -2,11 +2,11 @@
   "tools/proxmox-ram": {
     "en": {
       "title": "Proxmox cluster RAM calculator",
-      "description": "Check how much guest memory remains after one equal-sized node fails. Compare your VM and container budget with the remaining capacity."
+      "description": "How much RAM can each host reserve after one node fails? Compare the limit with your plan for equal-sized nodes and download a CSV."
     },
     "pl": {
       "title": "Kalkulator RAM klastra Proxmox",
-      "description": "Sprawdź, ile pamięci zostanie dla maszyn i kontenerów po awarii jednego z jednakowych węzłów. Porównaj wynik z zapotrzebowaniem gości."
+      "description": "Ile RAM można zarezerwować na każdym węźle, żeby po awarii jednego wystarczyło pamięci dla gości? Sprawdź limit dla jednakowych węzłów i pobierz plan w CSV."
     }
   },
   "tools/cosmos-db-ru": {

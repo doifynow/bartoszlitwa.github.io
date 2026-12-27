@@ -4,7 +4,7 @@ import { Container } from 'react-bootstrap';
 import productsData from '../../data/products.json';
 import { useLanguage } from '../../hooks/useLanguage';
 import type { Product, ProductStage } from '../../types';
-import { resolveLocalizedField } from '../../utils/localization';
+import { LANGUAGE_PATHS, resolveLocalizedField } from '../../utils/localization';
 import './CompanyEcosystem.css';
 
 const products = productsData as Product[];
@@ -69,6 +69,13 @@ const CompanyEcosystem = () => {
             </a>
           ) : (
             <span className="development-note">{t('ecosystem.developmentNote')}</span>
+          )}
+          {product.id === 'observeifynow' && (
+            <a href={LANGUAGE_PATHS[language] + 'tools/proxmox-ram/'}>
+              {language === 'pl'
+                ? 'Oblicz rezerwę RAM dla klastra Proxmox'
+                : 'Calculate the RAM reserve for a Proxmox cluster'}
+            </a>
           )}
         </div>
       </article>

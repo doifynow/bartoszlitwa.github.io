@@ -63,7 +63,9 @@ describe('App', () => {
     for (const [id, url] of Object.entries(hostedProducts)) {
       const card = document.querySelector(`[data-product-id="${id}"]`);
       expect(card).not.toBeNull();
-      expect(within(card as HTMLElement).getByRole('link')).toHaveAttribute('href', url);
+      expect(
+        within(card as HTMLElement).getByRole('link', { name: new RegExp(id, 'i') })
+      ).toHaveAttribute('href', url);
       expect(document.querySelector(`.company-system-products a[href="${url}"]`)).not.toBeNull();
     }
     expect(

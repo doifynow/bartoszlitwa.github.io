@@ -1,3 +1,4 @@
+import { reservePlan, type ReservePlan } from './reserve';
 import type pages from '../data/engineering.json';
 import type { Language } from '../types';
 
@@ -23,7 +24,7 @@ interface Calculator {
   example: string;
   result: (
     values: number[]
-  ) => { headline: string; detail: string } | { error: string; index: number };
+  ) => { headline: string; detail: string; plan?: ReservePlan } | { error: string; index: number };
 }
 
 export function calculators(language: Language): Record<ToolPath, Calculator> {
@@ -39,8 +40,8 @@ export function calculators(language: Language): Record<ToolPath, Calculator> {
         field(pl ? 'Łączny RAM gości (GiB)' : 'Total guest RAM (GiB)', 96, 0, 100000000)
       ],
       example: pl
-        ? 'Po awarii zostają 2 węzły po 56 GiB dla gości. Z 112 GiB po przydzieleniu 96 GiB zostaje 16 GiB.'
-        : 'After one failure, two nodes each offer 56 GiB for guests. Allocating 96 GiB of the remaining 112 GiB leaves 16 GiB.',
+        ? 'Trzy węzły po 64 GiB i 96 GiB dla gości. Jeśli na każdym węźle zostawisz 4 GiB na system i usługi oraz 4 GiB na obsługę dysków, po awarii zostanie 2 × (64 − 8) = 112 GiB. Przy rezerwie 16 GiB zniknie cały zapas. Przy 16,01 GiB zabraknie 0,02 GiB.'
+        : 'Suppose three 64 GiB nodes share a 96 GiB guest budget. Each host uses 4 GiB for the OS and services and 4 GiB for storage. After one failure that leaves 2 × (64 − 8) = 112 GiB. A 16 GiB reserve uses up the spare capacity. At 16.01 GiB the cluster falls 0.02 GiB short.',
       result: ([nodes, ram, reserve, guests]) => {
         if (reserve >= ram)
           return {
@@ -49,18 +50,17 @@ export function calculators(language: Language): Record<ToolPath, Calculator> {
               : 'Reserve must be less than RAM per node.',
             index: 2
           };
-        // Use hundredths to preserve the sign at the capacity boundary.
-        const perNode = Math.round(ram * 100) - Math.round(reserve * 100);
-        const capacity = (nodes - 1) * perNode;
-        const diff = capacity - Math.round(guests * 100);
+        const plan = reservePlan(nodes, ram, reserve, guests, pl);
+        const { perNode, capacity, balance } = plan.rows[0];
         return {
+          plan,
           headline:
-            n(Math.abs(diff) / 100) +
+            n(Math.abs(balance)) +
             ' GiB ' +
-            (diff < 0 ? (pl ? 'niedoboru' : 'short') : pl ? 'zapasu' : 'spare'),
+            (balance < 0 ? (pl ? 'niedoboru' : 'short') : pl ? 'zapasu' : 'spare'),
           detail: pl
-            ? `Przed awarią ${n((nodes * perNode) / 100)} GiB dla gości. Po awarii ${n(capacity / 100)} GiB, po ${n(perNode / 100)} GiB na węzeł.`
-            : `${n((nodes * perNode) / 100)} GiB available to guests before failure. ${n(capacity / 100)} GiB after, with ${n(perNode / 100)} GiB per node.`
+            ? `Przed awarią ${n(nodes * perNode)} GiB dla gości. Po awarii ${n(capacity)} GiB, po ${n(perNode)} GiB na węzeł.`
+            : `${n(nodes * perNode)} GiB available to guests before failure. ${n(capacity)} GiB after, with ${n(perNode)} GiB per node.`
         };
       }
     },

@@ -127,3 +127,41 @@
   margin-top: 1rem;
   font-size: 1rem;
 }
+.worksheet {
+  overflow-x: auto;
+  padding: 0 0.25rem 0.25rem;
+}
+.worksheet td {
+  white-space: nowrap;
+}
+.worksheet table {
+  overflow-wrap: normal;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  font-size: clamp(0.875rem, 3.6vw, 1rem);
+}
+.worksheet caption {
+  caption-side: top;
+  color: var(--text-primary);
+  font-weight: 650;
+  padding-top: 1.25rem;
+}
+.worksheet th,
+.worksheet td {
+  padding: 0.5rem 0.2rem;
+  border-bottom: 1px solid var(--border-hover);
+}
+.worksheet th {
+  font-weight: 550;
+  vertical-align: bottom;
+}
+.worksheet th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.worksheet a {
+  display: inline-block;
+  padding-top: 0.9rem;
+  min-height: 44px;
+}

@@ -59,7 +59,7 @@ const CompanyEcosystem = () => {
           </ul>
           {product.url ? (
             <a
-              href={product.url}
+              href={language === 'pl' && product.plUrl ? product.plUrl : product.url}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${t('ecosystem.visitProduct')} ${product.name}`}
@@ -136,7 +136,7 @@ const CompanyEcosystem = () => {
                 return product.url ? (
                   <a
                     key={product.id}
-                    href={product.url}
+                    href={language === 'pl' && product.plUrl ? product.plUrl : product.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="system-product"

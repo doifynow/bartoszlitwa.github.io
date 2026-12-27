@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { cwd } from 'node:process';
 import { text } from 'node:stream/consumers';
 import { pathToFileURL } from 'node:url';
@@ -8,7 +8,7 @@ import { createElement } from 'react';
 import { prerenderToNodeStream } from 'react-dom/static';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { build } from 'vite';
-import { llmsText, pages, structuredData, translations } from './discovery.mjs';
+import { engineering, llmsText, pages, structuredData, translations } from './discovery.mjs';
 
 // Render the actual portfolio components, including lazy sections, at build time.
 // The browser still mounts its interactive app with its own language/theme preferences.
@@ -16,22 +16,31 @@ const temporary = await mkdtemp(join(cwd(), '.prerender-'));
 try {
   await build({
     build: {
-      ssr: 'src/App.tsx',
+      ssr: 'src/entry-server.ts',
       outDir: temporary,
       copyPublicDir: false,
       ssrEmitAssets: true
     }
   });
-  const { default: App } = await import(pathToFileURL(join(temporary, 'App.js')).href);
-  const render = async (language) => {
-    const app = createElement(App, { initialLanguage: language });
+  const { App, EngineeringPage } = await import(
+    pathToFileURL(join(temporary, 'entry-server.js')).href
+  );
+  const render = async (language, path) => {
+    const app = path
+      ? createElement(EngineeringPage, { language, path })
+      : createElement(App, { initialLanguage: language });
     const { prelude, postponed } = await prerenderToNodeStream(app);
     assert.equal(postponed, null, 'The static document must finish every section.');
     // Resolve lazy imports first, then serialize without streaming reveal instructions.
     await text(prelude);
     const markup = renderToStaticMarkup(app);
     assert.match(markup, /<h1\b/, 'The static document must contain the real hero.');
-    assert.match(markup, /href="https:\/\/doifynow.com\/"/, 'Keep product links in initial HTML.');
+    if (!path)
+      assert.match(
+        markup,
+        /href="https:\/\/doifynow.com\/"/,
+        'Keep product links in initial HTML.'
+      );
     assert.ok(
       !/<script\b|role="status"/.test(markup),
       `Static content must not need reveal scripts: ${markup.match(/.{0,40}(?:<script\b|role="status").{0,120}/g)}`
@@ -55,46 +64,70 @@ try {
   );
 
   const sitemap = await readFile('public/sitemap.xml', 'utf8');
-  const localize = (language) => {
+  const localize = (language, path) => {
+    const suffix = path ? path + '/' : '';
+    const url = pages[language] + suffix;
     let page = html;
     const swap = (from, to) => {
       assert.ok(page.includes(from), `index.html must contain: ${from}`);
       page = page.replaceAll(from, () => to);
     };
-    const { meta } = translations[language];
-    // index.html holds the English values, so these also fail the build when the two drift apart.
-    swap(translations.en.meta.title, meta.title);
-    swap(translations.en.meta.description, meta.description);
+    const info = engineering[path]?.[language];
+    const meta = info
+      ? { title: info.title + ' | Bartosz Litwa', description: info.description }
+      : translations[language].meta;
+    const escape = (value) =>
+      value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+    swap(translations.en.meta.title, escape(meta.title));
+    swap(translations.en.meta.description, escape(meta.description));
+    swap(`rel="canonical" href="${pages.en}"`, `rel="canonical" href="${url}"`);
+    swap(`property="og:url" content="${pages.en}"`, `property="og:url" content="${url}"`);
+    for (const locale of ['en', 'pl', 'x-default']) {
+      const base = locale === 'pl' ? pages.pl : pages.en;
+      swap(`hreflang="${locale}" href="${base}"`, `hreflang="${locale}" href="${base}${suffix}"`);
+    }
     if (language === 'pl') {
       swap('<html lang="en">', '<html lang="pl">');
-      swap(`rel="canonical" href="${pages.en}"`, `rel="canonical" href="${pages.pl}"`);
-      swap(`property="og:url" content="${pages.en}"`, `property="og:url" content="${pages.pl}"`);
       swap('property="og:locale" content="en_US"', 'property="og:locale" content="pl_PL"');
       swap(
         'property="og:locale:alternate" content="pl_PL"',
         'property="og:locale:alternate" content="en_US"'
       );
     }
-    const modified = sitemap.match(
-      new RegExp(`<loc>${pages[language]}</loc>\\s*<lastmod>([^<]+)`)
-    )?.[1];
-    assert.ok(modified, `The sitemap must list ${pages[language]} with a lastmod.`);
-    const schema = JSON.stringify(structuredData(language, modified)).replaceAll('<', '\\u003c');
+    const modified = sitemap.split(`<loc>${url}</loc>`)[1]?.match(/^\s*<lastmod>([^<]+)/)?.[1];
+    assert.ok(modified, `The sitemap must list ${url} with a lastmod.`);
+    const data = path
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          url,
+          name: info.title,
+          description: meta.description,
+          inLanguage: language,
+          author: {
+            '@type': 'Person',
+            '@id': pages.en + '#bartosz-litwa',
+            name: 'Bartosz Litwa',
+            url: pages.en
+          }
+        }
+      : structuredData(language, modified);
+    const schema = JSON.stringify(data).replaceAll('<', '\\u003c');
     swap('</head>', `<script type="application/ld+json">${schema}</script>\n</head>`);
     return page;
   };
 
-  await mkdir('build/pl', { recursive: true });
-  for (const [language, file] of [
-    ['en', 'build/index.html'],
-    ['pl', 'build/pl/index.html']
-  ]) {
-    const markup = await render(language);
-    const page = localize(language);
-    await writeFile(
-      file,
-      page.replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`)
-    );
+  for (const language of Object.keys(pages)) {
+    for (const path of ['', ...Object.keys(engineering)]) {
+      const file = join('build', language === 'pl' ? 'pl' : '', path, 'index.html');
+      await mkdir(dirname(file), { recursive: true });
+      const markup = await render(language, path);
+      const page = localize(language, path);
+      await writeFile(
+        file,
+        page.replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`)
+      );
+    }
   }
   await writeFile('build/llms.txt', llmsText());
 } finally {

@@ -17,6 +17,7 @@ export interface Product {
   stage: ProductStage;
   tags: LocalizedField<string[]>;
   url?: string;
+  plUrl?: string;
   /** Built by Bartosz but not a DoifyNow product, so it stays out of the product family. */
   independent?: boolean;
   availability?: LocalizedField<string>;

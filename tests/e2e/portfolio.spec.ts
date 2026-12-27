@@ -575,7 +575,7 @@ test('retains readable company and certification fallbacks when images fail', as
 
 test('restores section destinations on a normal-motion reload', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  for (const section of ['experience', 'certifications']) {
+  for (const section of ['experience', 'certifications', 'engineering']) {
     await page.goto(`/#${section}`, { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator(`#${section} h2`)).toBeInViewport();

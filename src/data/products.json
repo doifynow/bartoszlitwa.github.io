@@ -35,7 +35,8 @@
       "en": ["Rent", "Repairs", "Documents"],
       "pl": ["Czynsz", "Naprawy", "Dokumenty"]
     },
-    "url": "https://rentifynow.com/en/"
+    "url": "https://rentifynow.com/en/",
+    "plUrl": "https://rentifynow.com/pl/"
   },
   {
     "id": "houseifynow",

@@ -4,6 +4,7 @@ import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 import NavBar from './components/NavBar/NavBar';
 import LazySection from './components/LazySection/LazySection';
 import CompanyEcosystem from './components/Ecosystem/CompanyEcosystem';
+import EngineeringLinks from './engineering/EngineeringLinks';
 import About from './components/About/About';
 import { createSectionObserver } from './utils/umami';
 import { useLanguage } from './hooks/useLanguage';
@@ -78,6 +79,7 @@ function App({ initialLanguage }: { initialLanguage?: Language }) {
               </Suspense>
             </LazySection>
             <About />
+            <EngineeringLinks />
             <LazySection sectionId="footer" fallback={<LoadingFallback />} minHeight={260}>
               <Suspense fallback={<LoadingFallback />}>
                 <Footer />

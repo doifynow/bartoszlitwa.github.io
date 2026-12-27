@@ -1,0 +1,62 @@
+{
+  "tools/proxmox-ram": {
+    "en": {
+      "title": "Proxmox cluster RAM calculator",
+      "description": "Check how much guest memory remains after one equal-sized node fails. Compare your VM and container budget with the remaining capacity."
+    },
+    "pl": {
+      "title": "Kalkulator RAM klastra Proxmox",
+      "description": "Sprawdź, ile pamięci zostanie dla maszyn i kontenerów po awarii jednego z jednakowych węzłów. Porównaj wynik z zapotrzebowaniem gości."
+    }
+  },
+  "tools/cosmos-db-ru": {
+    "en": {
+      "title": "Azure Cosmos DB RU/s calculator",
+      "description": "Estimate peak throughput from measured request charges. Separate point reads from queries and see which consumes more request units per second."
+    },
+    "pl": {
+      "title": "Kalkulator RU/s dla Azure Cosmos DB",
+      "description": "Oszacuj szczytowe zużycie RU/s na podstawie pomiarów. Porównaj koszt odczytów punktowych i zapytań w jednostkach żądania na sekundę."
+    }
+  },
+  "tools/playwright-shards": {
+    "en": {
+      "title": "Playwright shard time calculator",
+      "description": "Compare CI wall time and total runner minutes for a Playwright suite. Include setup time, concurrent runner limits and a partial last wave."
+    },
+    "pl": {
+      "title": "Kalkulator czasu testów Playwright",
+      "description": "Porównaj czas oczekiwania na testy z sumą minut pracy maszyn CI. Uwzględnij przygotowanie zadań, liczbę maszyn i ostatnią turę."
+    }
+  },
+  "work/cosmos-db-to-azure-sql": {
+    "en": {
+      "title": "From Cosmos DB to Azure SQL with EF Core",
+      "description": "How do you check a document migration when one document becomes several rows? Start with source identities, then compare child counts and values."
+    },
+    "pl": {
+      "title": "Z Cosmos DB do Azure SQL z EF Core",
+      "description": "Jak sprawdzić migrację, gdy z jednego dokumentu powstaje kilka wierszy? Najpierw porównaj klucze źródłowe, potem liczbę i wartości pozycji."
+    }
+  },
+  "work/selenium-to-playwright": {
+    "en": {
+      "title": "From Selenium in C# to Playwright in TypeScript",
+      "description": "How do you move a browser test without losing what it checks? Keep the same starting data, user action and observable outcome across both suites."
+    },
+    "pl": {
+      "title": "Z Selenium w C# do Playwright w TypeScript",
+      "description": "Jak przenieść test przeglądarkowy i zachować jego sens? W obu wersjach użyj tych samych danych, wykonaj tę samą czynność i sprawdź ten sam efekt."
+    }
+  },
+  "work/react-prerendering": {
+    "en": {
+      "title": "How litwa.dev serves React in two languages",
+      "description": "This portfolio renders English and Polish HTML at build time. Each URL carries readable content, a canonical address and links to the other language."
+    },
+    "pl": {
+      "title": "Jak litwa.dev generuje HTML w dwóch językach",
+      "description": "To portfolio generuje angielski i polski HTML podczas budowania aplikacji React. Każda strona ma treść, adres kanoniczny i link do drugiej wersji."
+    }
+  }
+}

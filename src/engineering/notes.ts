@@ -1,9 +1,10 @@
 import type pages from '../data/engineering.json';
 
 type Path = keyof typeof pages;
+type Section = [string, string, { path: Path; label: string }?];
 interface Note {
-  en: [string, string][];
-  pl: [string, string][];
+  en: Section[];
+  pl: Section[];
   sources: [string, string][];
   related: Path[];
 }
@@ -63,35 +64,43 @@ export const notes: Record<Path, Note> = {
     en: [
       [
         'Where do I find the RU charge?',
-        'Read the request charge from an SDK response or the portal for a representative operation. For a paged query, sum all page charges once. A query returning three pages at 4 RU each costs 12 RU per execution. Enter 12 and count executions, not pages.'
+        'For Azure Cosmos DB for NoSQL, record RequestCharge from each .NET SDK response. Keep reading while HasMoreResults is true, even if a page returns no items. Enter every reported charge once, including any zero. If you already have the total, enter it alone. Count complete executions per second.'
       ],
       [
-        'How do I estimate a busy second?',
-        'Multiply each operation count by its measured charge and add the two products. Use measurements from the same interval and consistency level. Enter zero for an unused operation count. The example charges are illustrative.'
+        'How do I compare two queries?',
+        'Check that both return the same results on the same data. Match parameters, consistency, page size and cache conditions. Each estimate adds reads/s × RU/read to executions/s × total RU/query. Clear B for a single estimate. For example, 30 executions/s at 12.50 RU with no point reads gives 375 RU/s. Measure latency separately.'
       ],
       [
         'Will this prevent throttling?',
-        'A single busy partition can still throttle. Compare the estimate with partition metrics and include writes, retries and background jobs separately before choosing provisioned throughput. This estimate covers reads and queries only.'
+        'This steady rate can hide bursts when pages arrive together. A single busy partition can still throttle. Compare the estimate with partition metrics and include writes, retries and background jobs separately before choosing provisioned throughput. This estimate covers reads and queries only.'
       ]
     ],
     pl: [
       [
         'Gdzie znaleźć koszt w RU?',
-        'Odczytaj koszt typowej operacji z odpowiedzi SDK lub portalu. Dla zapytania ze stronicowaniem zsumuj koszty wszystkich stron. Trzy strony po 4 RU kosztują 12 RU na wykonanie. Wpisz 12 i policz wykonania, nie strony.'
+        'W Azure Cosmos DB for NoSQL odczytaj RequestCharge z każdej odpowiedzi zestawu SDK dla .NET. Dopóki HasMoreResults ma wartość true, pobieraj kolejne strony, nawet po pustej stronie. Wpisz każdy koszt raz, także zero. Jeśli masz już sumę, wpisz tylko ją. Policz pełne wykonania na sekundę.'
       ],
       [
-        'Jak oszacować obciążenie w szczycie?',
-        'Pomnóż liczbę operacji każdego typu przez zmierzony koszt i dodaj oba wyniki. Użyj danych z tej samej sekundy i tego samego poziomu spójności. Dla niewykonywanej operacji wpisz zero w polu liczby operacji. Koszty w przykładzie są umowne.'
+        'Jak porównać dwa zapytania?',
+        'Sprawdź, czy oba zwracają te same wyniki dla tych samych danych. Zachowaj te same parametry, poziom spójności, rozmiar strony i warunki buforowania. Dodaj iloczyn odczytów/s i RU na odczyt do iloczynu wykonań/s i sumy RU na zapytanie. Wyczyść B, aby sprawdzić tylko A. Na przykład 30 wykonań/s po 12,50 RU bez odczytów punktowych daje 375 RU/s. Czas odpowiedzi zmierz osobno.'
       ],
       [
         'Czy uniknę ograniczania żądań?',
-        'Nawet jedna mocno obciążona partycja może osiągnąć limit. Przed wyborem przepustowości porównaj wynik z metrykami partycji. Osobno uwzględnij zapisy, ponowienia i zadania w tle. Kalkulator obejmuje tylko odczyty i zapytania.'
+        'Średnie tempo może ukryć skoki obciążenia przy pobieraniu wielu stron naraz. Nawet jedna mocno obciążona partycja może osiągnąć limit. Przed wyborem przepustowości porównaj wynik z metrykami partycji. Osobno uwzględnij zapisy, ponowienia i zadania w tle. Kalkulator obejmuje tylko odczyty i zapytania.'
       ]
     ],
     sources: [
       [
         'Microsoft Learn · Request charges',
-        'https://learn.microsoft.com/en-us/azure/cosmos-db/optimize-cost-queries'
+        'https://learn.microsoft.com/en-us/azure/cosmos-db/find-request-unit-charge'
+      ],
+      [
+        'Microsoft Learn · Pagination',
+        'https://learn.microsoft.com/en-us/cosmos-db/query/pagination'
+      ],
+      [
+        'Microsoft Learn · Query RU totals',
+        'https://learn.microsoft.com/en-us/azure/cosmos-db/optimize-cost-reads-writes'
       ],
       [
         'Microsoft Learn · Partitioning',
@@ -210,6 +219,11 @@ export const notes: Record<Path, Note> = {
       [
         'Where does EF Core fit?',
         'Review the generated SQL for schema changes separately from the document import. On a disposable target, import the sample twice. Expect two orders and three lines both times. Change one amount while keeping all counts fixed to verify that the comparison catches it.'
+      ],
+      [
+        'How many RUs does the source check use?',
+        'Suppose an order check returns a 3.25 RU page, an empty 1 RU page and a final 2.75 RU page. That totals 7 RU. Two such checks per second with no other reads use 14 RU/s.',
+        { path: 'tools/cosmos-db-ru', label: 'Compare page charges for two queries' }
       ]
     ],
     pl: [
@@ -228,6 +242,11 @@ export const notes: Record<Path, Note> = {
       [
         'Jaką rolę pełni EF Core?',
         'Sprawdź wygenerowany SQL zmieniający schemat niezależnie od importu dokumentów. W testowej bazie uruchom import przykładu dwa razy. Po każdym przebiegu powinny pozostać dwa zamówienia i trzy pozycje. Zmień jedną kwotę bez zmiany liczby wierszy i sprawdź, czy porównanie wykryje błąd.'
+      ],
+      [
+        'Ile RU zużywa kontrola po stronie źródła?',
+        'Załóżmy, że kontrola zamówień zwraca stronę za 3,25 RU, pustą stronę za 1 RU i ostatnią za 2,75 RU. Całe zapytanie zużywa 7 RU. Dwa takie wykonania na sekundę bez innych odczytów dają 14 RU/s.',
+        { path: 'tools/cosmos-db-ru', label: 'Porównaj koszty stron dwóch zapytań' }
       ]
     ],
     sources: [

@@ -84,7 +84,23 @@
   flex-direction: column;
   justify-content: end;
 }
-.variables input {
+.variables.workload {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+.calculator #page-help {
+  font-size: 1rem;
+  margin: 1rem 0 0.6rem;
+}
+.variables.query-pages > div {
+  justify-content: start;
+}
+.query-pages textarea {
+  resize: vertical;
+}
+.calculator:has(.query-pages) output {
+  white-space: pre-line;
+}
+.variables :is(input, textarea) {
   background: var(--bg-primary);
   font-size: 1.125rem;
   color: var(--text-primary);
@@ -95,7 +111,7 @@
   border: 1px solid var(--text-muted);
   border-radius: 6px;
 }
-.variables input[aria-invalid='true'] {
+.variables :is(input, textarea)[aria-invalid='true'] {
   border: 2px solid var(--accent-secondary);
 }
 .variables .problem {

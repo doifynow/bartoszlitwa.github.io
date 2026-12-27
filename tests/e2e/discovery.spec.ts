@@ -303,6 +303,12 @@ test('links both languages to static engineering answers and interactive example
       });
       expect(body).toContain(`<h1>${schema.name}</h1>`);
       titles.add(schema.name);
+      if (suffix === 'tools/cosmos-db-ru/') {
+        expect(body).toContain('575 RU/s');
+        expect(body).toContain('500 RU/s');
+        expect(body).toContain(pl ? '12,5 RU na zapytanie' : '12.5 RU per query');
+        expect(body).toContain('B − A = -75 RU/s');
+      }
       if (suffix === 'tools/proxmox-ram/') {
         expect(body).toContain(
           pl ? 'Limit rezerwy na węzeł wynosi 16 GiB' : 'The reserve limit is 16 GiB'
@@ -368,11 +374,50 @@ test('links both languages to static engineering answers and interactive example
   await page.locator('#engineering a[href="/tools/cosmos-db-ru/"]').click();
   await expect(page.locator('output')).toContainText('575 RU/s');
   await fields.first().fill('0');
-  await fields.last().fill('2.25');
-  await expect(page.locator('output')).toContainText('67.5 RU/s');
+  const output = page.locator('output');
+  const a = page.locator('#query-0');
+  const b = page.locator('#query-1');
+  await b.fill('');
+  await a.fill('2.25');
+  await expect(output).toContainText('67.5 RU/s');
+  await expect(output).not.toContainText('B − A');
+  await a.fill('0.10\n0\n0,20');
+  await a.press('Tab');
+  await expect(b).toBeFocused();
+  await b.fill('0.31');
+  await expect(output).toContainText('A · 9 RU/s');
+  await expect(output).toContainText('B − A = +0.3 RU/s');
+  await b.fill('1\n0.005');
+  await expect(b).toHaveAttribute('aria-invalid', 'true');
+  await expect(b).toHaveAccessibleDescription(/Line 2/);
+  await expect(output).not.toContainText('RU/s');
+  await b.fill('1000000\n0.01');
+  await expect(b).toHaveAccessibleDescription(/Total exceeds/);
+  await b.fill('0');
+  await fields.nth(2).fill('0');
+  await expect(output).toContainText('B − A = 0 RU/s');
+  await a.fill('');
+  await expect(a).toHaveAttribute('aria-invalid', 'true');
+  await page.getByRole('button', { name: 'Restore example' }).press('Enter');
+  await expect(output).toContainText('B − A = -75 RU/s');
   await page.locator('aside a').first().click();
   await expect(page).toHaveURL('/work/cosmos-db-to-azure-sql/');
   await expect(page.locator('main')).toContainText('Both orders are wrong');
+  await page.getByRole('link', { name: 'Compare page charges for two queries' }).press('Enter');
+  await expect(page).toHaveURL('/tools/cosmos-db-ru/');
+  await page.goto('/pl/work/cosmos-db-to-azure-sql/');
+  await page.getByRole('link', { name: 'Porównaj koszty stron dwóch zapytań' }).press('Enter');
+  await expect(page).toHaveURL('/pl/tools/cosmos-db-ru/');
+  await expect(a).toHaveAccessibleName('Zapytanie A (RU)');
+  await fields.first().fill('0');
+  await fields.nth(2).fill('2');
+  await a.fill('3,25\n1\n2,75');
+  await b.fill('7,01');
+  await expect(output).toContainText('A · 14 RU/s');
+  await expect(output).toContainText('B − A = +0,02 RU/s');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true
+  );
   await page.goto('/tools/playwright-shards/');
   await expect(page.locator('output')).toContainText('22 min');
   await fields.last().fill('1.5');

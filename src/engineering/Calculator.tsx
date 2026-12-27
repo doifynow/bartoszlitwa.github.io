@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { calculators, type ToolPath } from './calculators';
+import { sumPages } from './queryCharges';
 import type { ReservePlan } from './reserve';
 import type { Language } from '../types';
 
@@ -43,6 +44,8 @@ export default function Calculator({ path, language }: { path: ToolPath; languag
   const tool = calculators(language)[path];
   const defaults = tool.fields.map(({ example }) => String(example).replace('.', pl ? ',' : '.'));
   const [inputs, setInputs] = useState(defaults);
+  const [pages, setPages] = useState(tool.queryPages ?? []);
+  const charges = pages.map((text, i) => sumPages(text, i === 1, pl));
   const values = inputs.map((value) => Number(value.trim().replace(',', '.')));
   const errors = tool.fields.map(({ integer, min, max }, index) => {
     const pattern = integer ? /^\d+$/ : /^\d+(?:[.,]\d{1,2})?$/;
@@ -53,14 +56,22 @@ export default function Calculator({ path, language }: { path: ToolPath; languag
       ? `Wpisz ${integer ? 'liczbę całkowitą' : 'liczbę z maks. 2 miejscami po przecinku'} z zakresu ${range}.`
       : `Enter ${integer ? 'a whole number' : 'a number with up to 2 decimal places'} in the range ${range}.`;
   });
-  const result = errors.some(Boolean) ? null : tool.result(values);
+  const result =
+    errors.some(Boolean) || charges.some((charge) => charge.error)
+      ? null
+      : tool.result(
+          values,
+          charges.map(({ hundredths }) => hundredths)
+        );
   if (result && 'error' in result) errors[result.index] = result.error;
   return (
     <>
       <div className="calculator">
         <fieldset disabled={import.meta.env.SSR}>
-          <legend>{pl ? 'Dane do obliczeń' : 'Inputs'}</legend>
-          <div className="variables">
+          <legend>
+            {pages.length ? (pl ? 'Obciążenie' : 'Workload') : pl ? 'Dane do obliczeń' : 'Inputs'}
+          </legend>
+          <div className={pages.length ? 'variables workload' : 'variables'}>
             {tool.fields.map(({ label, integer }, index) => (
               <div key={label}>
                 <label htmlFor={`value-${index}`}>{label}</label>
@@ -83,7 +94,51 @@ export default function Calculator({ path, language }: { path: ToolPath; languag
               </div>
             ))}
           </div>
-          <button type="button" onClick={() => setInputs(defaults)}>
+          {pages.length > 0 && (
+            <>
+              <p id="page-help">
+                {pl
+                  ? 'Wpisz sumę RU albo koszty kolejnych stron jednego wykonania, każdy w osobnym wierszu. Uwzględnij puste strony. Limit na zapytanie wynosi 1000 stron i 1 000 000 RU. Użyj przecinka lub kropki i maks. 2 miejsc po przecinku. Przy większej precyzji zsumuj wartości przed zaokrągleniem i wpisz samą sumę. Dane zostają w przeglądarce.'
+                  : 'Enter a total or one RU charge per line for all pages of one execution. Include empty pages. Each query supports up to 1,000 pages and 1,000,000 RU. Use a decimal point or comma and up to 2 decimal places. For longer decimals, sum first and enter only the rounded total. Inputs stay in this browser.'}
+              </p>
+              <div className="variables query-pages">
+                {pages.map((text, i) => {
+                  const error = charges[i].error;
+                  return (
+                    <div key={i}>
+                      <label htmlFor={`query-${i}`}>
+                        {pl ? 'Zapytanie' : 'Query'}{' '}
+                        {i === 0 ? 'A (RU)' : pl ? 'B (RU, opcjonalnie)' : 'B (RU, optional)'}
+                      </label>
+                      <textarea
+                        id={`query-${i}`}
+                        rows={3}
+                        spellCheck={false}
+                        value={text}
+                        aria-invalid={Boolean(error)}
+                        aria-describedby={error ? `page-help page-error-${i}` : 'page-help'}
+                        onChange={(event) =>
+                          setPages(pages.map((old, j) => (i === j ? event.target.value : old)))
+                        }
+                      />
+                      {error && (
+                        <span className="problem" id={`page-error-${i}`}>
+                          {error}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
+          <button
+            type="button"
+            onClick={() => {
+              setInputs(defaults);
+              setPages(tool.queryPages ?? []);
+            }}
+          >
             {pl ? 'Przywróć przykład' : 'Restore example'}
           </button>
         </fieldset>

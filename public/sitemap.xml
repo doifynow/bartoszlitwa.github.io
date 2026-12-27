@@ -3,16 +3,64 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://litwa.dev/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://litwa.dev/" />
     <xhtml:link rel="alternate" hreflang="pl" href="https://litwa.dev/pl/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://litwa.dev/" />
   </url>
   <url>
     <loc>https://litwa.dev/pl/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://litwa.dev/" />
     <xhtml:link rel="alternate" hreflang="pl" href="https://litwa.dev/pl/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://litwa.dev/" />
+  </url>
+  <url>
+    <loc>https://litwa.dev/tools/proxmox-ram/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://litwa.dev/pl/tools/proxmox-ram/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://litwa.dev/tools/cosmos-db-ru/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://litwa.dev/pl/tools/cosmos-db-ru/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://litwa.dev/tools/playwright-shards/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://litwa.dev/pl/tools/playwright-shards/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://litwa.dev/work/cosmos-db-to-azure-sql/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://litwa.dev/pl/work/cosmos-db-to-azure-sql/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://litwa.dev/work/selenium-to-playwright/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://litwa.dev/pl/work/selenium-to-playwright/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://litwa.dev/work/react-prerendering/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://litwa.dev/pl/work/react-prerendering/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>

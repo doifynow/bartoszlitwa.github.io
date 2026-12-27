@@ -11,3 +11,11 @@ export const resolveLocalizedField = <T>(value: LocalizedField<T>, language: Loc
   }
   return value as T;
 };
+
+export function rememberLanguage(language: Locale) {
+  try {
+    localStorage.setItem('preferred-language', language);
+  } catch {
+    // Following the language link still works without browser storage.
+  }
+}

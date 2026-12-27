@@ -36,13 +36,13 @@ try {
   for (const [source, destination] of [
     ['nginx.conf', '/etc/nginx/conf.d/default.conf'],
     ['nginx-security-headers.conf', '/etc/nginx/portfolio-security-headers.conf'],
-    ['build/index.html', '/usr/share/nginx/html/index.html']
+    ['build/.', '/usr/share/nginx/html/']
   ]) {
     requireSuccess(docker(['cp', `${root}${source}`, `${container}:${destination}`]));
   }
   requireSuccess(docker(['start', container]));
   // docker cp preserves a runner's restrictive file mode; Nginx reads as its worker user.
-  requireSuccess(docker(['exec', container, 'chmod', '0644', '/usr/share/nginx/html/index.html']));
+  requireSuccess(docker(['exec', container, 'chmod', '-R', 'a+rX', '/usr/share/nginx/html']));
   requireSuccess(docker(['exec', container, 'nginx', '-t']));
   // Docker start precedes Nginx's entrypoint setup; wait for its listener.
   const deadline = Date.now() + 20_000;
@@ -84,17 +84,34 @@ try {
     assert.match(page.stdout, /href="mailto:bartosz\.litwa@proton\.me"/);
     assert.doesNotMatch(page.stdout, /\/cdn-cgi\/l\/email-protection/);
   }
-  const missing = docker([
-    'exec',
-    container,
-    'wget',
-    '-S',
-    '-O',
-    '-',
-    'http://127.0.0.1/health-contract-missing'
-  ]);
-  assert.notEqual(missing.status, 0);
-  assert.match(missing.stderr, /HTTP\/1\.1 404 Not Found/);
+  for (const [path, destination] of [
+    ['/tools', '/#engineering'],
+    ['/pl/work/', '/pl/#engineering']
+  ]) {
+    const response = docker([
+      'exec',
+      container,
+      'wget',
+      '-S',
+      '-O',
+      '-',
+      'http://127.0.0.1' + path
+    ]);
+    assert.match(response.stderr, /HTTP\/1\.1 301 /);
+    assert.ok(response.stderr.includes('Location: ' + destination));
+  }
+  for (const path of ['/tools/proxmox-ram/', '/pl/work/react-prerendering/']) {
+    const page = requireSuccess(
+      docker(['exec', container, 'wget', '-S', '-O', '-', 'http://127.0.0.1' + path])
+    );
+    assert.match(page.stderr, /Cache-Control: no-cache, no-store, must-revalidate, no-transform/i);
+    assert.ok(page.stdout.includes(`rel="canonical" href="https://litwa.dev${path}"`));
+  }
+  for (const path of ['/health-contract-missing', '/tools/health-contract-missing/']) {
+    const missing = docker(['exec', container, 'wget', '-S', '-O', '-', 'http://127.0.0.1' + path]);
+    assert.notEqual(missing.status, 0);
+    assert.match(missing.stderr, /HTTP\/1\.1 404 Not Found/);
+  }
   log('Nginx health, security headers, cache policy and missing-route behavior passed.');
 } finally {
   requireSuccess(docker(['rm', '-f', container]));

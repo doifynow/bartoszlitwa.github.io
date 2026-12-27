@@ -41,7 +41,7 @@ for (const javaScriptEnabled of [false, true]) {
         );
         await expect(page.locator('[data-product-id="rentifynow"] a')).toHaveAttribute(
           'href',
-          'https://rentifynow.com/en/'
+          'https://rentifynow.com/pl/'
         );
       }
     } finally {
@@ -253,4 +253,89 @@ test('gives Polish its own indexable page and keeps both languages linked', asyn
   await page.goBack();
   await expect(page).toHaveURL('/pl/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'pl');
+});
+
+test('links both languages to static engineering answers and interactive examples', async ({
+  page,
+  request
+}) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const urls = [...sitemap.matchAll(/<loc>https:\/\/litwa\.dev(.*?)<\/loc>/g)].map(
+    (match) => match[1]
+  );
+  const titles = new Set<string>();
+  expect(urls).toHaveLength(14);
+  for (const home of ['/', '/pl/']) {
+    const html = await (await request.get(home)).text();
+    const pl = home === '/pl/';
+    const rent = 'https://rentifynow.com/' + (pl ? 'pl/' : 'en/');
+    expect(html.split('href="' + rent + '"')).toHaveLength(4);
+    expect(html).toContain('"url":"' + rent + '"');
+    for (const path of urls.filter(
+      (path) => path.startsWith(home) && /^\/(tools|work)\//.test(path.slice(home.length - 1))
+    )) {
+      expect(html).toContain(`href="${path}"`);
+      const response = await request.get(path);
+      expect(response.status()).toBe(200);
+      const body = await response.text();
+      const canonical = 'https://litwa.dev' + path;
+      const suffix = path.slice(home.length);
+      expect(body).toContain(`rel="canonical" href="${canonical}"`);
+      expect(body).toContain(`hreflang="en" href="https://litwa.dev/${suffix}"`);
+      expect(body).toContain(`hreflang="pl" href="https://litwa.dev/pl/${suffix}"`);
+      expect(body).toContain(`<html lang="${pl ? 'pl' : 'en'}">`);
+      expect(body).not.toContain('noindex');
+      expect(body.match(/<h1\b/g)).toHaveLength(1);
+      const schema = JSON.parse(
+        body.match(/<script type="application\/ld\+json">(.*?)<\/script>/)![1]
+      );
+      expect(schema).toMatchObject({
+        '@type': 'WebPage',
+        url: canonical,
+        inLanguage: pl ? 'pl' : 'en'
+      });
+      expect(body).toContain(`<h1>${schema.name}</h1>`);
+      titles.add(schema.name);
+      if (suffix.startsWith('tools/')) expect(body).toMatch(/<output[^>]*><strong>[^<]+<\/strong>/);
+    }
+  }
+  expect(titles.size).toBe(12);
+  await page.goto('/pl/tools/proxmox-ram/');
+  await expect(page.locator('output')).toContainText('16 GiB zapasu');
+  const fields = page.getByRole('textbox');
+  await fields.nth(2).fill('64');
+  await expect(fields.nth(2)).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('output')).not.toContainText('GiB');
+  await fields.nth(2).fill('8,5');
+  await fields.last().fill('112');
+  await expect(page.locator('output')).toContainText('1 GiB niedoboru');
+  await page.getByRole('button', { name: 'Przywróć przykład' }).click();
+  await expect(page.locator('output')).toContainText('16 GiB zapasu');
+  await page.evaluate(() => localStorage.setItem('preferred-language', 'pl'));
+  await page.locator('nav a[hreflang="en"]').click();
+  await expect(page).toHaveURL('/tools/proxmox-ram/');
+  await expect(page.locator('output')).toContainText('16 GiB spare');
+  await page.locator('aside a[href="/#engineering"]').click();
+  await expect(page.locator('html[data-theme]')).toHaveAttribute('lang', 'en');
+  await expect(page).toHaveURL('/#engineering');
+  await page.locator('#engineering a[href="/tools/cosmos-db-ru/"]').click();
+  await expect(page.locator('output')).toContainText('575 RU/s');
+  await fields.first().fill('0');
+  await fields.last().fill('2.25');
+  await expect(page.locator('output')).toContainText('67.5 RU/s');
+  await page.locator('aside a').first().click();
+  await expect(page).toHaveURL('/work/cosmos-db-to-azure-sql/');
+  await expect(page.locator('main')).toContainText('Both orders are wrong');
+  await page.goto('/tools/playwright-shards/');
+  await expect(page.locator('output')).toContainText('22 min');
+  await fields.last().fill('1.5');
+  await expect(fields.last()).toHaveAttribute('aria-invalid', 'true');
+  await expect(fields.last()).toHaveAccessibleName('Concurrent runners');
+  await fields.nth(2).fill('3');
+  await fields.last().fill('3');
+  await expect(page.locator('output')).toContainText('14 min');
+  await expect(page).toHaveURL('/tools/playwright-shards/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true
+  );
 });

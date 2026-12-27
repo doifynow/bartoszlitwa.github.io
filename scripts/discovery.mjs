@@ -6,6 +6,7 @@ const site = 'https://litwa.dev';
 const readData = async (name) =>
   JSON.parse(await readFile(new URL(`../src/data/${name}.json`, import.meta.url), 'utf8'));
 
+export const engineering = await readData('engineering');
 const products = await readData('products');
 const certifications = await readData('certifications');
 export const translations = await readData('translations');
@@ -104,7 +105,7 @@ export function structuredData(language, dateModified) {
             '@type': 'Thing',
             name: product.name,
             description: product.role[language],
-            url: product.url
+            url: language === 'pl' && product.plUrl ? product.plUrl : product.url
           }
         }))
       },
@@ -140,6 +141,15 @@ ${independent.map(productLine).join('\n')}
 ## Questions
 
 ${about.items.map(({ question, answer }) => `### ${question}\n\n${answer}`).join('\n\n')}
+
+## Developer tools and project notes
+
+${Object.entries(engineering)
+  .map(
+    ([path, page]) =>
+      `- [${page.en.title}](${pages.en}${path}/) · [${page.pl.title}](${pages.pl}${path}/)`
+  )
+  .join('\n')}
 
 ## Pages
 

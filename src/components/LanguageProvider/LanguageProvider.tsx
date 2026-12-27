@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { LanguageContext, getNestedValue } from '../../hooks/useLanguage';
-import { LANGUAGE_PATHS } from '../../utils/localization';
+import { LANGUAGE_PATHS, rememberLanguage } from '../../utils/localization';
 import type { Language, Translations } from '../../types';
 import translationsData from '../../data/translations.json';
 
@@ -87,12 +87,7 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({
 
   const handleSetLanguage = (lang: Language) => {
     setLanguage(lang);
-    try {
-      // Only an explicit choice is remembered, not a visit to one language's page.
-      localStorage.setItem('preferred-language', lang);
-    } catch {
-      // Keep the selected language for this session when storage is unavailable.
-    }
+    rememberLanguage(lang);
   };
 
   const contextValue = {

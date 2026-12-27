@@ -47,7 +47,7 @@ const SHELVES = [
 ];
 
 const SimpleBanner = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <section className="simple-banner" id="home" aria-labelledby="hero-heading">
@@ -100,7 +100,11 @@ const SimpleBanner = () => {
                   if (!product?.url) return null;
                   return (
                     <li key={id}>
-                      <a href={product.url} target="_blank" rel="noopener noreferrer">
+                      <a
+                        href={language === 'pl' && product.plUrl ? product.plUrl : product.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         <img src={product.icon} alt="" width="44" height="44" />
                         <span className="hero-label-name">{product.name}</span>
                         <span className="hero-label-address">{new URL(product.url).host}</span>

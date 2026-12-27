@@ -1,0 +1,32 @@
+.engineering {
+  padding-bottom: clamp(2.8rem, 5vw, 4rem);
+  text-align: left;
+}
+.engineering h2 {
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.5rem;
+}
+.engineering > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem 2rem;
+}
+.engineering h3 {
+  font-size: 1.15rem;
+  font-weight: 650;
+  margin-bottom: 0.6rem;
+}
+.engineering a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--border-color);
+  color: var(--link-color);
+  text-underline-offset: 0.2em;
+}
+.engineering a:hover {
+  color: var(--text-primary);
+}

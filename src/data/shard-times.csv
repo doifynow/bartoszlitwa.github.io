@@ -1,0 +1,7 @@
+id,prior_ms,replay_ms
+cart,12000,12000
+orders,10000,4000
+search,8000,8000
+profile,6000,6000
+export,4000,10000
+login,2000,2000

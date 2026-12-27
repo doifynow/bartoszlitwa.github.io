@@ -2,14 +2,14 @@ import pages from '../data/engineering.json';
 import type { Language } from '../types';
 import { LANGUAGE_PATHS, rememberLanguage } from '../utils/localization';
 import { useTheme } from '../hooks/useTheme';
-import type { ToolPath } from './calculators';
+import ShardBalance from './ShardBalance';
 import Calculator from './Calculator';
 import { notes } from './notes';
 import '../App.css';
 import './EngineeringPage.css';
 
 type Path = keyof typeof pages;
-function isTool(path: Path): path is ToolPath {
+function isTool(path: Path): path is Extract<Path, `tools/${string}`> {
   return path.startsWith('tools/');
 }
 
@@ -42,7 +42,11 @@ export default function EngineeringPage({ path, language }: { path: Path; langua
       <main>
         <h1>{title}</h1>
         <p className="intro">{description}</p>
-        {isTool(path) && <Calculator path={path} language={language} />}
+        {path === 'tools/playwright-shard-balance' ? (
+          <ShardBalance language={language} />
+        ) : (
+          isTool(path) && <Calculator path={path} language={language} />
+        )}
         {note[language].map(([heading, text]) => (
           <section key={heading}>
             <h2>{heading}</h2>
@@ -61,7 +65,11 @@ export default function EngineeringPage({ path, language }: { path: Path; langua
         </section>
         <aside>
           <h2>{pl ? 'Zobacz też' : 'Related work'}</h2>
-          <a href={home + note.related + '/'}>{pages[note.related][language].title}</a>
+          {note.related.map((related) => (
+            <a key={related} href={home + related + '/'}>
+              {pages[related][language].title}
+            </a>
+          ))}
           <a href={home + '#engineering'}>
             {pl ? 'Wszystkie narzędzia i projekty' : 'All tools and project notes'}
           </a>

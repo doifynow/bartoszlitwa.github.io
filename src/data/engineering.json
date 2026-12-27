@@ -29,6 +29,16 @@
       "description": "Porównaj czas oczekiwania na testy z sumą minut pracy maszyn CI. Uwzględnij przygotowanie zadań, liczbę maszyn i ostatnią turę."
     }
   },
+  "tools/playwright-shard-balance": {
+    "en": {
+      "title": "Playwright shard balance simulator",
+      "description": "Can old test timings slow down CI? Compare equal groups with a duration-based split, then replay both plans against a second run."
+    },
+    "pl": {
+      "title": "Symulator podziału testów Playwright",
+      "description": "Czy stare pomiary mogą wydłużyć testy w CI? Porównaj podział według liczby grup i według czasu. Sprawdź oba plany na danych z kolejnego przebiegu."
+    }
+  },
   "work/cosmos-db-to-azure-sql": {
     "en": {
       "title": "From Cosmos DB to Azure SQL with EF Core",

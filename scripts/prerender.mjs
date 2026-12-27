@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { cwd } from 'node:process';
 import { text } from 'node:stream/consumers';
@@ -129,6 +129,7 @@ try {
       );
     }
   }
+  await copyFile('src/data/shard-times.csv', 'build/shard-times.csv');
   await writeFile('build/llms.txt', llmsText());
 } finally {
   await rm(temporary, { recursive: true, force: true });

@@ -580,10 +580,30 @@ test('restores section destinations on a normal-motion reload', async ({ page })
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator(`#${section} h2`)).toBeInViewport();
     await page.reload({ waitUntil: 'domcontentloaded' });
+    // The static heading can intersect before React restores the fragment and loads the banner.
+    await expect(page.locator('html')).toHaveAttribute('data-theme', /^(light|dark)$/);
+    await expect(page.locator('#hero-heading')).toBeVisible();
+    const heading = page.locator(`#${section} h2`);
+    await expect(heading).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator(`#${section} h2`)).toBeInViewport();
-    const bounds = await page.locator(`#${section} h2`).boundingBox();
-    const navbar = await page.locator('nav.navbar').boundingBox();
-    expect(bounds!.y).toBeGreaterThanOrEqual(navbar!.height);
+    await expect(heading).toBeInViewport({ ratio: 1 });
+    await expect
+      .poll(
+        () =>
+          heading.evaluate(async (element) => {
+            const start = element.getBoundingClientRect().top;
+            await new Promise<number>(requestAnimationFrame);
+            await new Promise<number>(requestAnimationFrame);
+            const { top, bottom } = element.getBoundingClientRect();
+            const navbar = document.querySelector('nav.navbar')!.getBoundingClientRect();
+            return {
+              stable: start === top,
+              belowNavbar: top >= navbar.bottom,
+              inViewport: bottom <= innerHeight
+            };
+          }),
+        { message: `#${section} should settle fully below the fixed navbar after reload` }
+      )
+      .toEqual({ stable: true, belowNavbar: true, inViewport: true });
   }
 });

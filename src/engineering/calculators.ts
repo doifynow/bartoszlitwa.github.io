@@ -1,7 +1,10 @@
 import type pages from '../data/engineering.json';
 import type { Language } from '../types';
 
-export type ToolPath = Extract<keyof typeof pages, `tools/${string}`>;
+export type ToolPath = Exclude<
+  Extract<keyof typeof pages, `tools/${string}`>,
+  'tools/playwright-shard-balance'
+>;
 
 interface Field {
   label: string;

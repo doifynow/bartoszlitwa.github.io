@@ -264,7 +264,7 @@ test('links both languages to static engineering answers and interactive example
     (match) => match[1]
   );
   const titles = new Set<string>();
-  expect(urls).toHaveLength(14);
+  expect(urls).toHaveLength(16);
   for (const home of ['/', '/pl/']) {
     const html = await (await request.get(home)).text();
     const pl = home === '/pl/';
@@ -296,10 +296,16 @@ test('links both languages to static engineering answers and interactive example
       });
       expect(body).toContain(`<h1>${schema.name}</h1>`);
       titles.add(schema.name);
+      if (suffix === 'tools/playwright-shard-balance/') {
+        expect(body).toContain(pl ? 'o 4 s wolniejszy' : '4 s slower');
+        expect(body).toContain('cart, profile, export');
+        expect(body).toContain('href="/shard-times.csv"');
+        expect(body).toContain(`href="${home}work/selenium-to-playwright/"`);
+      }
       if (suffix.startsWith('tools/')) expect(body).toMatch(/<output[^>]*><strong>[^<]+<\/strong>/);
     }
   }
-  expect(titles.size).toBe(12);
+  expect(titles.size).toBe(14);
   await page.goto('/pl/tools/proxmox-ram/');
   await expect(page.locator('output')).toContainText('16 GiB zapasu');
   const fields = page.getByRole('textbox');
@@ -338,4 +344,55 @@ test('links both languages to static engineering answers and interactive example
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true
   );
+});
+
+test('replays a second run without leaking its timings into shard assignments', async ({
+  page,
+  request
+}) => {
+  const csv = await request.get('/shard-times.csv');
+  expect(csv.status()).toBe(200);
+  const fixture = (await csv.text()).trim();
+  await page.goto('/work/selenium-to-playwright/');
+  await page.locator('aside a[href="/tools/playwright-shard-balance/"]').click();
+  const data = page.getByRole('textbox', { name: /Group, previous time/ });
+  const count = page.getByRole('combobox', { name: 'Shards' });
+  const result = page.locator('output');
+  await expect(data).toHaveValue(fixture);
+  await expect(result).toContainText(
+    'By count: 24 s. By prior time: 28 s. Total work: 42 s. Lower bound: 21 s.'
+  );
+  const timed = page.locator('.plans section').last().getByRole('listitem');
+  await expect(timed.first()).toContainText('Plan 22 s → 28 s');
+  await page.getByRole('button', { name: 'Try stable timings' }).click();
+  await expect(result).toContainText('8 s faster');
+  await expect(result).toContainText('By count: 30 s. By prior time: 22 s.');
+  await expect(timed.first()).toContainText('cart, profile, export');
+  await count.selectOption('8');
+  await expect(count).toHaveAttribute('aria-invalid', 'true');
+  await expect(timed).toHaveCount(0);
+  await count.selectOption('2');
+  await data.fill('a,0,1\nb,2,1');
+  await expect(result).toContainText('Group row 1');
+  await data.fill('a,1,1\na,2,1');
+  await expect(data).toHaveAttribute('aria-invalid', 'true');
+  await expect(result).toContainText('Group row 2');
+  await data.fill('a,2,1\nb,2,2\nc,2,3');
+  await expect(timed.first()).toContainText('a, c');
+  await expect(result).toContainText('0.001 s slower');
+  await count.selectOption('1');
+  await expect(result).toContainText('Both plans finish together');
+  await page.getByRole('button', { name: 'Restore shifted timings' }).click();
+  await expect(data).toHaveValue(fixture);
+  await expect(count).toHaveValue('2');
+  await expect(page).toHaveURL('/tools/playwright-shard-balance/');
+  await page.locator('nav a[hreflang="pl"]').click();
+  await expect(result).toContainText('o 4 s wolniejszy');
+  await page.getByRole('button', { name: 'Przykład ze stałymi czasami' }).click();
+  await expect(result).toContainText('o 8 s szybszy');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true
+  );
+  await page.locator('aside a').first().click();
+  await expect(page).toHaveURL('/pl/tools/playwright-shards/');
 });

@@ -5,7 +5,7 @@ interface Note {
   en: [string, string][];
   pl: [string, string][];
   sources: [string, string][];
-  related: Path;
+  related: Path[];
 }
 
 export const notes: Record<Path, Note> = {
@@ -49,7 +49,7 @@ export const notes: Record<Path, Note> = {
       ],
       ['ObserveifyNow', 'https://observeifynow.com/']
     ],
-    related: 'tools/playwright-shards'
+    related: ['tools/playwright-shards']
   },
   'tools/cosmos-db-ru': {
     en: [
@@ -90,7 +90,7 @@ export const notes: Record<Path, Note> = {
         'https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning'
       ]
     ],
-    related: 'work/cosmos-db-to-azure-sql'
+    related: ['work/cosmos-db-to-azure-sql']
   },
   'tools/playwright-shards': {
     en: [
@@ -125,7 +125,65 @@ export const notes: Record<Path, Note> = {
       ['Playwright · Sharding', 'https://playwright.dev/docs/test-sharding'],
       ['Playwright · Workers', 'https://playwright.dev/docs/test-parallel']
     ],
-    related: 'work/selenium-to-playwright'
+    related: ['work/selenium-to-playwright', 'tools/playwright-shard-balance']
+  },
+  'tools/playwright-shard-balance': {
+    en: [
+      [
+        'How can the same 42 seconds of work finish later?',
+        'In the synthetic CSV, orders drops from 10 s to 4 s while export rises from 4 s to 10 s. Two equal blocks take 24 s and 18 s. The previous timings put cart, profile and export together. That shard now takes 12 + 6 + 10 = 28 s. Its partner finishes in 14 s.'
+      ],
+      [
+        'Try the control',
+        'Choose stable timings to keep both columns identical. The same assignments now finish in 30 s by count and 22 s by prior time. Only the replay column changed. These are simulated schedules. Neither example measures Playwright performance.'
+      ],
+      [
+        'How do I prepare my own CSV?',
+        'Use the same project and worker settings for both runs. Enter one independent test or indivisible serial group per row, in suite order. Use an anonymous, unique ID of 1–40 characters. Start with an ASCII letter or digit and use only letters A–Z or a–z, digits, periods, underscores, slashes and hyphens after it. Follow it with two comma-separated times. The sample header is optional. For a test, take duration in milliseconds from one Playwright TestResult per run. For a serial group, measure the whole interval once. Omit skipped tests and combine sub-millisecond tests into a measurable group in both runs.'
+      ],
+      [
+        'How are groups assigned?',
+        'By count, take consecutive blocks of equal size and give the first shards one extra row each until the remainder is used. By prior time, start with the longest previous duration and assign each group to the shard with the lowest planned total. Break ties by input order, then shard number. This greedy rule can miss the best split. Playwright itself can split files or individual tests with fullyParallel. These two models do not reproduce its scheduler.'
+      ],
+      [
+        'What limits the result?',
+        'Assume one worker per shard, all starting together. Sum new times within each shard and take the largest sum. No plan can finish faster than its longest group or total work divided by shard count, rounded up to a millisecond. That bound may be unreachable. Keep setup, queues, retries and report merging separate. If the winner changes across runs, check which durations changed before changing CI.'
+      ]
+    ],
+    pl: [
+      [
+        'Dlaczego te same 42 sekundy pracy mogą potrwać dłużej?',
+        'W przykładowym pliku CSV czas grupy orders spada z 10 do 4 s, a grupy export rośnie z 4 do 10 s. Dwa bloki po trzy grupy zajmują 24 i 18 s. Na podstawie poprzednich czasów do jednej części trafiły cart, profile i export. Teraz trwa ona 12 + 6 + 10 = 28 s. Druga kończy się po 14 s.'
+      ],
+      [
+        'Jak powtórzyć próbę kontrolną?',
+        'Wybierz przykład ze stałymi czasami. Obie kolumny będą identyczne. Przy tym samym przydziale grup podział według liczby grup zajmie 30 s, a według czasu 22 s. Zmieniła się tylko ostatnia kolumna. Oba wyniki pochodzą z symulacji na fikcyjnych danych. Nie mierzą wydajności Playwrighta.'
+      ],
+      [
+        'Jak przygotować własny CSV?',
+        'Użyj tego samego projektu i tych samych ustawień procesów roboczych. Wpisz po jednym niezależnym teście lub nierozdzielnej grupie testów szeregowych w kolejności z zestawu. Nadaj każdej grupie unikalny, anonimowy identyfikator (1–40 znaków). Zacznij od litery alfabetu łacińskiego bez znaków diakrytycznych lub cyfry. Dalej możesz też użyć kropki, podkreślenia, ukośnika i łącznika. Po identyfikatorze wpisz dwa czasy, oddzielając pola przecinkami. Nagłówek z przykładu jest opcjonalny. Dla testu weź czas w milisekundach z pola duration jednego wyniku TestResult z każdego przebiegu. Dla grupy zmierz raz cały przedział. Uwzględnij tylko wykonane testy, a testy krótsze niż milisekunda połącz w mierzalną grupę w obu przebiegach.'
+      ],
+      [
+        'Jak działa podział?',
+        'Podział według liczby grup tworzy równe bloki kolejnych wierszy. Pozostałe wiersze powiększają pierwsze bloki o jeden wiersz każdy. Podział według czasu zaczyna od najdłuższej grupy z poprzedniego przebiegu i dodaje każdą kolejną do części o najmniejszej planowanej sumie czasów. Przy remisie decyduje kolejność wierszy, a dla części ich numer. Ta metoda zachłanna może pominąć najlepszy podział. Playwright dzieli zestaw na poziomie plików lub pojedynczych testów z opcją fullyParallel. Symulacja nie odtwarza jego algorytmu.'
+      ],
+      [
+        'Jak interpretować wynik?',
+        'Każda część ma jeden proces roboczy. Wszystkie ruszają razem. Zsumuj nowe czasy w każdej części i wybierz największą sumę. Dolna granica to większa z dwóch liczb — czas najdłuższej grupy albo suma czasów podzielona przez liczbę części i zaokrąglona w górę do milisekundy. Osiągnięcie tej granicy nie zawsze jest możliwe. Osobno dolicz przygotowanie, kolejkę, ponowienia i scalanie raportów. Jeśli kolejny przebieg zmieni wynik porównania, przed zmianą CI sprawdź, które grupy przyspieszyły lub zwolniły.'
+      ]
+    ],
+    sources: [
+      ['Playwright · Sharding', 'https://playwright.dev/docs/test-sharding'],
+      [
+        'Playwright · TestResult.duration',
+        'https://playwright.dev/docs/api/class-testresult#test-result-duration'
+      ],
+      [
+        'CircleCI · Test splitting and parallelism',
+        'https://circleci.com/docs/guides/optimize/parallelism-faster-jobs/'
+      ]
+    ],
+    related: ['tools/playwright-shards', 'work/selenium-to-playwright']
   },
   'work/cosmos-db-to-azure-sql': {
     en: [
@@ -174,7 +232,7 @@ export const notes: Record<Path, Note> = {
         'https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying'
       ]
     ],
-    related: 'tools/cosmos-db-ru'
+    related: ['tools/cosmos-db-ru']
   },
   'work/selenium-to-playwright': {
     en: [
@@ -217,7 +275,7 @@ export const notes: Record<Path, Note> = {
       ['Playwright · Assertions', 'https://playwright.dev/docs/test-assertions'],
       ['Playwright · Isolation', 'https://playwright.dev/docs/browser-contexts']
     ],
-    related: 'tools/playwright-shards'
+    related: ['tools/playwright-shards', 'tools/playwright-shard-balance']
   },
   'work/react-prerendering': {
     en: [
@@ -266,6 +324,6 @@ export const notes: Record<Path, Note> = {
         'https://developers.google.com/search/docs/specialty/international/localized-versions'
       ]
     ],
-    related: 'work/selenium-to-playwright'
+    related: ['work/selenium-to-playwright']
   }
 };

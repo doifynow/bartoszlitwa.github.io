@@ -12,7 +12,13 @@ export function trackEvent(name: string, data?: Record<string, unknown>): void {
 }
 
 export function trackSectionView(sectionName: string): void {
-  window.umami?.track('section-view', { section: sectionName });
+  const send = () => window.umami?.track('section-view', { section: sectionName });
+  if (window.umami) {
+    send();
+    return;
+  }
+  // The async tracker can load after the first section is already visible.
+  document.querySelector('script[data-website-id]')?.addEventListener('load', send, { once: true });
 }
 
 export function createSectionObserver(

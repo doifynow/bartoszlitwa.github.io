@@ -16,7 +16,7 @@ Browser
               -> JSON product, project, career, and EN/PL content in src/data
               -> bundled images and fonts
               -> localStorage: language and theme preferences
-              -> Umami: anonymous product analytics
+              -> Umami: anonymous product analytics (analytics.deployifynow.com)
               -> remote icon/badge image hosts
 ```
 
@@ -66,9 +66,10 @@ Vite prefers `http://localhost:3000` and selects the next available port if 3000
 ## Configuration and secrets
 
 No secret or environment variable is required. Umami's website ID is public telemetry configuration
-in `index.html`. Every future variable prefixed with `VITE_` would be embedded into browser
-JavaScript and public; never put a private API key, token, password, or server credential in a Vite
-environment variable or in Compose build arguments.
+in `index.html`, and the tracker sends data only from `litwa.dev`, not from local or preview hosts.
+Every future variable prefixed with `VITE_` would be embedded into browser JavaScript and public;
+never put a private API key, token, password, or server credential in a Vite environment variable or
+in Compose build arguments.
 
 ## Quality and security gates
 

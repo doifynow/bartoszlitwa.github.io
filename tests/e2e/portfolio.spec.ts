@@ -618,3 +618,23 @@ test('restores section destinations on a normal-motion reload', async ({ page })
       .toEqual({ stable: true, belowNavbar: true, inViewport: true });
   }
 });
+
+test('sends each viewed section when the tracker loads after the page', async ({ page }) => {
+  await page.route('https://analytics.deployifynow.com/script.js', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.fulfill({
+      contentType: 'application/javascript',
+      body: 'window.sent = []; window.umami = { track: (name, data) => window.sent.push([name, data.section]) };'
+    });
+  });
+  await openPortfolio(page);
+  // Local and preview hosts must never reach production analytics.
+  await expect(page.locator('script[data-website-id]')).toHaveAttribute(
+    'data-domains',
+    'litwa.dev'
+  );
+  const sent = () => page.evaluate(() => (window as unknown as { sent?: string[][] }).sent);
+  await expect.poll(sent).toEqual([['section-view', 'Banner']]);
+  await page.locator('#certifications').scrollIntoViewIfNeeded();
+  await expect.poll(sent).toContainEqual(['section-view', 'Certifications']);
+});

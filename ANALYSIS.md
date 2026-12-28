@@ -48,7 +48,7 @@ Browser
           -> React 19 application
               -> local JSON content and bundled images/fonts
               -> localStorage (validated theme and language preferences only)
-              -> Umami analytics (analytics.doifynow.com)
+              -> Umami analytics (analytics.deployifynow.com)
               -> remote certification badge images
 ```
 
